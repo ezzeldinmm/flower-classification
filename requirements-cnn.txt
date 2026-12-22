@@ -3,6 +3,7 @@
 torch
 torchvision
 numpy
+pandas
 Pillow
 matplotlib
 

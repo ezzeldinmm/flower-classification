@@ -40,10 +40,10 @@ def main():
     parser.add_argument("--skip-archive", action="store_true", help="Check the tracked evidence without reading archived binaries.")
     parser.add_argument("--write-report", action="store_true", help="Save docs/verification.json.")
     args = parser.parse_args()
-    report = {"checks": {}, "errors": [], "scope": "Artifact verification; no GPU training or model inference rerun."}
+    report = {"checks": {}, "errors": [], "scope": "Artifact and saved notebook-output verification; execution scope is recorded separately in docs/notebook-execution.json."}
     errors = report["errors"]
     notebook_results = []
-    for path in sorted((ROOT / "notebooks").glob("*.ipynb")):
+    for path in sorted((ROOT / "Notebooks").glob("*.ipynb")):
         notebook = json.loads(path.read_text())
         assert notebook.get("nbformat") == 4, path.name
         for i, cell in enumerate(notebook["cells"]):
@@ -55,10 +55,22 @@ def main():
                 ast.parse(source)
             except SyntaxError as exc:
                 errors.append(f"Notebook syntax: {path.name} cell {i}: {exc}")
+            for output in cell.get("outputs", []):
+                if output.get("output_type") == "error":
+                    errors.append(f"Notebook error output: {path.name} cell {i}")
         notebook_results.append({"file": path.name, "cells": len(notebook["cells"]), "cells_with_outputs": sum(bool(c.get("outputs")) for c in notebook["cells"])})
     if len(notebook_results) != 8:
         errors.append("Expected eight canonical notebooks")
     report["checks"]["notebooks"] = notebook_results
+
+    execution_path = ROOT / "docs/notebook-execution.json"
+    if execution_path.exists():
+        execution = json.loads(execution_path.read_text())
+        report["checks"]["notebook_execution"] = execution
+        for item in notebook_results:
+            record = execution["notebooks"].get(item["file"])
+            if not record or not record["executed_cells"] or not item["cells_with_outputs"]:
+                errors.append(f"Missing notebook execution evidence: {item['file']}")
 
     metrics = []
     reference_labels = None
@@ -82,8 +94,8 @@ def main():
         errors.append("Qwen invalid count mismatch")
     report["checks"]["test_metrics_recomputed"] = metrics + [{"model": "qwen_vl", **qwen}]
 
-    train = load_csv(ROOT / "results/splits/train_ids.csv")
-    val = load_csv(ROOT / "results/splits/val_ids.csv")
+    train = load_csv(ROOT / "data/splits/train_ids.csv")
+    val = load_csv(ROOT / "data/splits/val_ids.csv")
     assert len(train) == 10202 and len(val) == 2551
     assert not {r["zip_member"] for r in train} & {r["zip_member"] for r in val}
     assert not {r["rgb_sha256"] for r in train} & {r["rgb_sha256"] for r in val}
@@ -91,7 +103,7 @@ def main():
     report["checks"]["split_integrity"] = {"train": len(train), "validation": len(val), "classes_in_each": 104, "overlapping_ids": 0, "overlapping_exact_pixel_hashes": 0}
 
     examples = json.loads((ROOT / "docs/cleaning-examples.json").read_text())
-    duplicate_audit = {r["zip_member"]: r for r in load_csv(ROOT / "results/data_profile/duplicate_training_images.csv")}
+    duplicate_audit = {r["zip_member"]: r for r in load_csv(ROOT / "data/data_profile/duplicate_training_images.csv")}
     train_ids, val_ids = {r["zip_member"] for r in train}, {r["zip_member"] for r in val}
     for example in examples:
         split_ids = train_ids if example["assigned_split"] == "Training" else val_ids

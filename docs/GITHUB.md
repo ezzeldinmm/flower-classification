@@ -15,17 +15,19 @@ python3 scripts/verify_package.py
 
 The original source snapshot is never a Git dependency for browsing the README. A GitHub clone can display the comparisons and read saved evidence. Training and checkpoint reconstruction need the external artifacts described in [Colab setup](COLAB.md).
 
-## Commit and connect your own repository
+## Commit and push updates
 
-No remote repository or push is created by this packaging task. After reviewing the files, stage and commit them:
+This project uses `https://github.com/ezzeldinmm/flower-classification.git` on `main`. After reviewing future changes, stage the intended project paths and commit them:
 
 ```sh
-git add .
+git add -u
+git add README.md Notebooks data runs results report_figures report checkpoints/README.md docs scripts requirements-cnn.txt .gitignore
 git diff --cached --stat
-git commit -m "Add flower classification project and experiment results"
+git commit -m "Update flower classification notebooks and documentation"
+git push origin main
 ```
 
-Create or choose your destination repository on GitHub, then copy its actual remote URL into `git remote add origin`. Push your chosen branch after checking the remote. No guessed account or repository URL is included here.
+The new layout uses `Notebooks/` (capital N), matching the reference project. The reorganization commit removes the old lowercase paths and adds the updated notebooks at their new paths, including saved outputs. No manual GitHub deletion is needed. Earlier versions remain in Git history. GitHub displays saved notebook outputs; Colab or Jupyter executes cells.
 
 Do not force-add the archive. GitHub blocks ordinary Git files above 100 MiB; the dataset ZIP is about 1.18 GB. [GitHub documentation](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github).
 

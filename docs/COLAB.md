@@ -1,6 +1,6 @@
 # Google Colab setup and notebook order
 
-These notebooks target Colab and mounted Google Drive. This package preserves the original source; it does not claim a newly tested local training environment. Use a GPU runtime for training, evaluation, and Qwen.
+The notebooks support Colab with mounted Google Drive and the complete local archive. Their saved CPU outputs can be read directly on GitHub. Use a GPU runtime for full training, full backbone inference, and Qwen generation. See [the notebook guide](NOTEBOOKS.md) for the purpose and outputs of each notebook.
 
 ## 1. Make the data accessible
 
@@ -18,13 +18,13 @@ Open the [original project folder](https://drive.google.com/drive/folders/1RqPku
     reproducibility/
 ```
 
-Use the existing folder in My Drive, add an accessible folder shortcut with that name, or change `ARCHIVE_PATH` in each notebook to the real mounted location. `OUTPUT_DIR` is generally derived from the ZIP's parent directory. Changing the ZIP path therefore changes where outputs are read and written.
+Use the existing folder in My Drive, add an accessible folder shortcut with that name, or change `DRIVE_ROOT` / `DATA_ZIP` in the setup cell to the real mounted location. `SAVED_OUTPUTS` reads completed evidence and `CHECKPOINT_DIR` reads model files. New audit, split, training and inference files go to `RUN_OUTPUTS` (the separate `Notebook Runs` folder).
 
-The complete local copy is under `archive/drive/`. Its dataset ZIP and checkpoint binaries are excluded from Git. A GitHub clone needs access to the original Drive artifacts or a copy uploaded to the expected Drive location. Do not upload several copies of `Working Outputs` because of the submission shortcut.
+The complete local copy is under `archive/drive/`. The reorganized local view uses `data/` for saved preparation files, `runs/` for training logs, `results/` for predictions and metrics, and `checkpoints/runs/` for model binaries. The local data ZIP and checkpoint directory link to the unchanged archive. Its dataset ZIP and checkpoint binaries are excluded from Git. A GitHub clone needs access to the original Drive artifacts or a copy uploaded to the expected Drive location. Do not upload several copies of `Working Outputs` because of the submission shortcut.
 
 ## 2. Check dependencies
 
-Colab normally includes PyTorch, torchvision, NumPy, Pillow, and matplotlib. Check the runtime before installing packages. `requirements-cnn.txt` lists the imports; it is not a pinned environment lockfile. Keep torch and torchvision compatible rather than independently upgrading either package.
+Colab normally includes PyTorch, torchvision, NumPy, pandas, Pillow, and matplotlib. Check the runtime before installing packages. `requirements-cnn.txt` lists the imports; it is not a pinned environment lockfile. Keep torch and torchvision compatible rather than independently upgrading either package.
 
 For Qwen, install the additional packages in the selected GPU runtime if missing:
 
@@ -38,7 +38,9 @@ The source requests APIs available in transformers 4.49 or later. The saved Qwen
 
 ## 3. Open and run notebooks
 
-Open a notebook from this folder with Colab's **File > Upload notebook**, or open the corresponding original in [Submission/Notebooks](https://drive.google.com/drive/folders/1Mgsw86-7XhjiJDKhKikDui1vPc7bkSpx). The source copies contain no saved execution outputs.
+Open a notebook from this repository with Colab's **File > GitHub** or **File > Upload notebook**. The rewritten versions include saved CPU outputs. The corresponding originals in [Submission/Notebooks](https://drive.google.com/drive/folders/1Mgsw86-7XhjiJDKhKikDui1vPc7bkSpx) remain preserved separately.
+
+The setup cell detects Colab and mounts Drive. Run notebooks 00 and 01 first when recomputing preparation. Training/inference notebooks expose `RUN_TRAINING`, `RUN_MODEL_INFERENCE`, `RUN_GENERATION`, and `RUN_REPRODUCTION`; all default to `False`. Enable the relevant switch deliberately to run its full stage. A disabled driver has no training output; later comparison cells read the completed saved artifacts.
 
 | Order | Notebook | Purpose |
 | --- | --- | --- |
@@ -51,7 +53,7 @@ Open a notebook from this folder with Colab's **File > Upload notebook**, or ope
 | 05 | `05_QwenVL.ipynb` | Compare validation prompts; evaluate the selected prompt on test |
 | 06 | `06_Reproducibility_Check.ipynb` | Reload selected artifacts and reproduce a fixed 20-image inference sample |
 
-If inspecting existing results, read `results/` and the report directly. To repeat inference, use the saved split/checkpoint artifacts. To run a fresh training study, use a separate output location and retain the fixed protocol; existing notebook cells can resume or update files in their configured output folder.
+To inspect results, read the saved outputs directly in the notebooks. To repeat full inference, use the saved split/checkpoint artifacts and enable the relevant switch. Training uses the separate `RUN_OUTPUTS` location; continuation drivers need their starting checkpoints there. Copy the required run directory from `Working Outputs/runs/` into `Notebook Runs/runs/` before resuming, or configure a fresh run explicitly.
 
 ## 4. Training and resume controls
 
@@ -90,5 +92,5 @@ Use `FlowerCNN(four_blocks=True)` for the selected custom model and its saved tr
 
 ## 6. Reproduction boundaries
 
-All model/prompt/fusion choices belong on validation. Keep test data for final reporting. The saved notebook-06 check matches 20/20 predictions per member and ensemble; it is not a complete retraining run. This packaging task validates artifacts and metrics without rerunning GPU training.
+All model/prompt/fusion choices belong on validation. Keep test data for final reporting. The historical notebook-06 report matches 20/20 predictions per member and ensemble. The new local CPU pass separately reloads the selected custom CNN and checks those 20 predictions. Neither check is a complete retraining run. Full ImageNet-backbone reconstruction needs matching base weights; the local CPU pass does not rerun it or Qwen generation.
 

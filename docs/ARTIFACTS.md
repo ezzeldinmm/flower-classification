@@ -4,10 +4,13 @@ This package keeps the complete project locally and a smaller view ready for Git
 
 | Location | Contents | Git handling |
 | --- | --- | --- |
-| `notebooks/` | Eight canonical Colab notebook sources | Included |
-| `results/` | Saved metrics, predictions, split files, configurations, logs, and figures | Included; NumPy arrays excluded |
-| `assets/` | Presentation figures and editable diagrams | Included |
-| `docs/report/` | Original PDF/HTML report, assets, and report scripts | Included |
+| `Notebooks/` | Eight canonical Colab notebook sources | Included |
+| `data/` | Saved split IDs, class mapping, normalization and image audit | Included; dataset ZIP excluded |
+| `runs/` | Training configurations, epoch logs and validation histories | Included; checkpoints excluded |
+| `results/` | Evaluation metrics, predictions, Qwen answers and reproduction evidence | Included; NumPy arrays excluded |
+| `checkpoints/` | Local checkpoint access and acquisition guide | README included; binaries excluded |
+| `report_figures/` | Presentation figures and editable diagrams | Included |
+| `report/` | Original PDF/HTML report, assets, and report scripts | Included |
 | `archive/local-project/` | Original local project files | Excluded |
 | `archive/drive/` | Original Drive hierarchy, including dataset and every epoch checkpoint | Excluded |
 

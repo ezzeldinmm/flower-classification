@@ -1,40 +1,79 @@
-# Flower Classification: CNNs, Transfer Learning, and Qwen-VL
+<div align="center">
 
-Classifying **104 flower types** with a CNN built from scratch, three ImageNet pretrained networks, and a zero-shot vision-language model. A validation-selected ensemble combines the four CNNs.
+# 🌸 Which flower is this?
+### Classifying 104 flower types with a custom CNN, VGG-16, ResNet-18, GoogLeNet and Qwen-VL
 
-**Best selected system:** 88.55% test accuracy and 87.35% macro-F1. **Best single CNN:** ResNet-18 at 87.02% accuracy. The ensemble improves accuracy by 1.54 percentage points, with higher inference cost.
+![Python](https://img.shields.io/badge/Python-3.9_CPU_tested-3776AB?logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-2.8_CPU_tested-EE4C2C?logo=pytorch&logoColor=white)
+![Dataset](https://img.shields.io/badge/Dataset-104_flower_classes-6f42c1)
+![Best accuracy](https://img.shields.io/badge/Selected_test_accuracy-88.55%25-2ea44f)
 
-![Final test comparison](assets/diagrams/test-comparison.png)
+**Deep Learning course · Final Project · Task 1**
 
-## Start here
+[Objective](#-objective) · [Dataset](#-dataset) · [Preparation](#-data-preparation) ·
+[Architectures](#-model-architectures) · [Training](#-training--fine-tuning-strategy) ·
+[Results](#-results) · [Ensemble](#-ensemble-learning) · [Qwen-VL](#-qwen-vl-zero-shot-prompting) ·
+[Error analysis](#-error-analysis) · [Conclusion](#-conclusion) · [Run it](#-run-it-yourself)
+
+</div>
+
+---
+
+## 📖 Start here
 
 - [Run the notebooks in Google Colab](docs/COLAB.md)
-- [Technical report](docs/report/report.pdf) and [assignment requirements](docs/project-requirements.pdf)
+- [Technical report](report/report.pdf) and [assignment requirements](report/project-requirements.pdf)
 - [Complete experiment summary](results/experiment_summary.csv), [CNN test metrics](results/evaluation/test_metrics.csv), and [Qwen test metrics](results/qwen_vl/test_metrics.json)
 - [Source and download inventory](docs/ARTIFACTS.md), [verification script](scripts/verify_package.py), and [GitHub preparation](docs/GITHUB.md)
 - [Original Drive project](https://drive.google.com/drive/folders/1RqPkuIXBNf_ptqkRf8NK6UKU9BeuGSYw)
 
-The notebooks target **Google Colab**. Their saved source copies have no execution outputs; the CSV, JSON, prediction files, and checkpoints document completed historical runs. Packaging and checking these artifacts does not rerun training or establish a newly tested GPU environment.
+The eight notebooks include **real saved CPU outputs** for discussion: data auditing, preprocessing, DataFrames, architecture inspection, result comparisons, and a 20-image custom-CNN inference check. Full training and Qwen generation remain optional GPU stages. Historical experiment tables are labeled separately. See the [notebook guide](docs/NOTEBOOKS.md) and [execution record](docs/notebook-execution.json).
 
-## Objective and workflow
+---
 
-Compare learning from scratch, transfer learning, zero-shot classification, and prediction fusion under one held-out test protocol. Checkpoints, prompts, post-processing, and ensemble rules are selected using validation data.
+## 🎯 Objective
 
-![Pipeline](assets/diagrams/pipeline.png)
+Given a flower image, predict **one of 104 flower classes**. Compare learning from scratch, ImageNet transfer learning, zero-shot vision-language prompting, and an ensemble under the same held-out test protocol.
 
-## Dataset, cleaning, and preprocessing
+| Approach | Systems | What learns from the flower training split? |
+| --- | --- | --- |
+| From scratch | Custom CNN, three/four-block experiments | All convolutional layers and the classification head |
+| Transfer learning | VGG-16 · ResNet-18 · GoogLeNet | New head, then the last feature stage |
+| Zero-shot | Qwen2.5-VL-3B-Instruct | No model weights; compare prompts on validation |
+| Ensemble | Weighted probabilities from the four CNNs | No new network; choose the fusion rule on validation |
+
+Every CNN returns 104 logits; `softmax` converts them to probabilities and `argmax` selects a class. Choose checkpoints, prompts, post-processing and fusion on **validation**. Use the official test set for final reporting.
+
+The full write-up is in the [technical report](report/report.pdf); the [assignment PDF](report/project-requirements.pdf) is included for comparison.
+
+![Pipeline](report_figures/diagrams/pipeline.png)
+
+---
+
+## 📚 Dataset
 
 The Petals to the Metal dataset contains **16,465 images** across 104 classes. The supplied training partition contains 12,753 images; it is split into **10,202 training / 2,551 validation**. The separate **3,712-image test set** is reserved for final evaluation.
 
+| Partition | Images | Purpose |
+| --- | --- | --- |
+| Training | 10,202 | Fit model weights and custom normalization |
+| Validation | 2,551 | Select experiments, checkpoints, prompts and fusion |
+| Official test | 3,712 | Report final performance |
+| **Total** | **16,465** | **104 classes** |
+
 ### What the raw training data looks like
 
-![Examples from several training classes](assets/figures/training_examples.jpg)
+![Examples from several training classes](report_figures/figures/training_examples.jpg)
 
 Each folder identifies a numeric class, which is mapped to a flower name. The loader reads images from the ZIP on demand and returns the image tensor with that class ID.
 
+---
+
+## 🧹 Data preparation
+
 ### Cleaning: what was checked and what changed
 
-![Cleaning and duplicate-aware split](assets/diagrams/data-cleaning.png)
+![Cleaning and duplicate-aware split](report_figures/diagrams/data-cleaning.png)
 
 1. **Check the archive and labels.** Verify the expected class list, folder structure, and unique image paths. Check that every image can be decoded.
 2. **Inspect training image properties.** The audit found RGB images at 192 x 192 and no unreadable training images. There was no corrupt-image removal step to perform.
@@ -46,8 +85,8 @@ These are two actual duplicate groups extracted unchanged from the training arch
 
 | Flower class | Image A | Image B | Saved split |
 | --- | --- | --- | --- |
-| foxglove | ![Duplicate image A](assets/examples/duplicate-1-a.png) | ![Duplicate image B](assets/examples/duplicate-1-b.png) | Training |
-| globe thistle | ![Duplicate image A](assets/examples/duplicate-2-a.png) | ![Duplicate image B](assets/examples/duplicate-2-b.png) | Training |
+| foxglove | ![Duplicate image A](report_figures/examples/duplicate-1-a.png) | ![Duplicate image B](report_figures/examples/duplicate-1-b.png) | Training |
+| globe thistle | ![Duplicate image A](report_figures/examples/duplicate-2-a.png) | ![Duplicate image B](report_figures/examples/duplicate-2-b.png) | Training |
 
 [Image source paths and fingerprints](docs/cleaning-examples.json) record where these examples came from.
 
@@ -60,9 +99,9 @@ These are two actual duplicate groups extracted unchanged from the training arch
 - Custom augmentation experiments: random square crop with side 85-100% of the shorter side and horizontal flip. Transfer-learning training uses 90-100% crop and flip. Random augmentation affects training only.
 - Pretrained models use architecture-appropriate ImageNet preprocessing. Validation/test transforms are deterministic, except explicitly selected multi-view inference described below.
 
-![Training class distribution](assets/figures/training_class_distribution.png)
+![Training class distribution](report_figures/figures/training_class_distribution.png)
 
-![Preprocessing example](assets/figures/preprocessing_example.jpg)
+![Preprocessing example](report_figures/figures/preprocessing_example.jpg)
 
 The figure shows an original training image, its resized view, and an augmented training view. Resizing makes batches consistent; cropping and mirroring provide different training views of the same class. Pixel scaling and normalization are numerical operations, so their effect is explained below rather than shown as a normal-color photograph:
 
@@ -76,13 +115,15 @@ tensor = (tensor - mean) / std
 
 `permute` changes height/width/channels into channels/height/width, the format expected by PyTorch. `mean` and `std` come only from the training split. Validation and test do not receive random training augmentation. The selected custom model uses no training augmentation; its separate inference-time flip averaging is described in the results section.
 
-Class counts are unequal. Macro-F1 gives every class equal importance, while accuracy counts every image equally. [Audit evidence](results/data_profile/dataset_profile.json) and [saved splits](results/splits/) provide the details.
+Class counts are unequal. Macro-F1 gives every class equal importance, while accuracy counts every image equally. [Audit evidence](data/data_profile/dataset_profile.json) and [saved splits](data/splits/) provide the details.
 
-## Architectures
+---
+
+## 🧠 Model architectures
 
 ### Custom CNN
 
-![Custom CNN architecture](assets/diagrams/custom-cnn.png)
+![Custom CNN architecture](report_figures/diagrams/custom-cnn.png)
 
 The model starts with random weights. The first three stages use 3 x 3 convolution, BatchNorm, ReLU, and 2 x 2 max pooling. The optional fourth stage adds 256-channel convolution, BatchNorm, and ReLU **without another pooling layer**. Global average pooling summarizes each channel; dropout (`p=0.25`) regularizes the head, followed by 104 raw logits.
 
@@ -98,7 +139,11 @@ The three-block baseline has **106,888 parameters**; the selected four-block net
 
 Each head is changed to 104 classes. Early pretrained features are retained while later layers adapt to flowers. Frozen BatchNorm statistics remain fixed. The optimizer receives only trainable parameters. Transfer-learning checkpoints store layer deltas, so loading requires the matching ImageNet backbone and the notebook's `load_delta` function.
 
-## Training settings and experiments
+---
+
+## 🏋️ Training & fine-tuning strategy
+
+**Common to the CNNs:** AdamW · multiclass cross-entropy on logits · seed 42 · batch size 32 · checkpoint every epoch · select using validation macro-F1.
 
 | Setting | Custom CNN | Pretrained CNNs |
 | --- | --- | --- |
@@ -111,7 +156,10 @@ Each head is changed to 104 classes. Early pretrained features are retained whil
 
 Learning rate controls update size. A smaller rate protects useful pretrained features during fine-tuning. Weight decay discourages large weights. These are limited experiments, not proof that the settings are globally optimal; dropout and batch size were not independently swept.
 
-![Validation experiment comparison](assets/diagrams/validation-experiments.png)
+![Validation experiment comparison](report_figures/diagrams/validation-experiments.png)
+
+<details>
+<summary>All baseline and transfer-learning experiments</summary>
 
 | Model | Experiment | Val accuracy | Val macro-F1 | Best epoch | Logged train seconds |
 | --- | --- | --- | --- | --- | --- |
@@ -132,19 +180,30 @@ Learning rate controls update size. A smaller rate protects useful pretrained fe
 | googlenet | higher_weight_decay | 82.75% | 81.65% | 5 | 288.9 |
 | googlenet | lower_lr | 80.01% | 77.71% | 5 | 289.3 |
 
+</details>
+
 Values above come from each experiment's **best logged validation epoch**. Logged training seconds exclude validation and do not add the preceding frozen stage to a fine-tuning run. Continuation logs cover only their additional epochs; the full [experiment CSV](results/experiment_summary.csv) preserves those distinctions.
 
-The custom hyperparameter sweep concerns the **three-block baseline**. The four-block model was a separate depth/continuation experiment, not an independent full sweep. At a matched 16-epoch cap, validation macro-F1 was 27.66% for three blocks versus 40.72% for four. Continuing four blocks to epoch 24 reached 45.80% before post-processing. [Depth comparison](results/runs/custom_cnn/four_block_no_augmentation/depth_comparison.json).
+The custom hyperparameter sweep concerns the **three-block baseline**. The four-block model was a separate depth/continuation experiment, not an independent full sweep. At a matched 16-epoch cap, validation macro-F1 was 27.66% for three blocks versus 40.72% for four. Continuing four blocks to epoch 24 reached 45.80% before post-processing. [Depth comparison](runs/custom_cnn/four_block_no_augmentation/depth_comparison.json).
 
 The optional `02b_Custom_CNN_v2.ipynb` source is included. It was not an evaluated candidate in the saved final selection and has no completed run artifacts in this snapshot.
 
-![Original custom CNN training and validation curves](results/runs/custom_cnn/learning_curves.png)
+<details>
+<summary>Training curves</summary>
 
-![Selected model validation development](assets/figures/fig_curves.png)
+![Original custom CNN training and validation curves](runs/custom_cnn/learning_curves.png)
 
-The custom curve panel covers continuation epochs 17-24; the original logs remain available under `results/runs/`.
+![Selected model validation development](report_figures/figures/fig_curves.png)
 
-## Final test comparison
+The custom curve panel covers continuation epochs 17-24; the original logs remain available under `runs/`.
+
+</details>
+
+---
+
+## 📊 Results
+
+Official test set: **3,712 images** · **104 classes** · all headline settings fixed on validation.
 
 | System | Test accuracy | Test macro-F1 | ms / image | Parameters |
 | --- | --- | --- | --- | --- |
@@ -155,13 +214,27 @@ The custom curve panel covers continuation epochs 17-24; the original logs remai
 | CNN ensemble (weighted_prob) | 88.55% | 87.35% | 28.9 | 152,038,624 |
 | Qwen2.5-VL-3B (zero-shot) | 48.63% | 38.68% | 275.9 | 3B checkpoint |
 
+![Final test comparison](report_figures/diagrams/test-comparison.png)
+
+### Key comparisons
+
+- **Best selected system:** the weighted CNN ensemble — **88.55% accuracy**, **87.35% macro-F1**.
+- **Best single model:** ResNet-18 — **87.02% accuracy**, **85.39% macro-F1**. The ensemble gains **1.54 percentage points** of accuracy and uses all four CNNs at inference.
+- **Transfer learning vs scratch:** all three pretrained CNNs outperform the selected custom CNN (55.25% accuracy). Their ImageNet features are useful starting points for this limited flower dataset.
+- **Custom depth:** at the same 16-epoch cap, four blocks reach **40.72% validation macro-F1**, versus **27.66%** for three. The selected four-block run continues to epoch 24.
+- **Zero-shot vs trained CNNs:** Qwen reaches **48.63% test accuracy**. Listing the allowed labels improves its validation result and sharply reduces invalid answers.
+
+Accuracy gives each image equal weight. Macro-F1 averages class F1 scores equally, making weak performance on small classes visible.
+
 CNN timings include decoding, preprocessing, forward inference, and softmax in one T4 run. Qwen used a separate T4 generation run. Treat them as measurements of these runs, not a controlled universal hardware benchmark. The ensemble parameter total sums members; it is not a new trained backbone.
 
 The custom result includes validation-selected horizontal-flip TTA and class-prior correction (`tau=0.45`). TTA averages original/mirrored probabilities; prior correction adjusts `log(p) - tau * log(training_class_prior)`, followed by normalization. Plain custom validation macro-F1 was 45.80%; selected post-processing reached 47.38%. Transfer-learning models were evaluated plain.
 
-## Ensemble learning
+---
 
-![Ensemble probability fusion](assets/diagrams/ensemble.png)
+## 🧩 Ensemble learning
+
+![Ensemble probability fusion](report_figures/diagrams/ensemble.png)
 
 The ensemble combines **probabilities**, not network weights. Member weights are their validation macro-F1 scores, normalized to sum to one:
 
@@ -180,7 +253,9 @@ predicted_class = combined.argmax(axis=1)
 
 Weighted fusion won on validation and remained the headline test choice. Log-probability fusion has a higher test score, but replacing the choice after seeing test results would use test data for selection. The weak custom member may provide different predictions; no leave-one-member-out ablation proves its individual contribution.
 
-## Qwen-VL: zero-shot prompting
+---
+
+## 💬 Qwen-VL: zero-shot prompting
 
 Checkpoint: **`Qwen/Qwen2.5-VL-3B-Instruct`**. No flower-specific fine-tuning or adapter training was performed. A basic prompt asks for the flower name; the constrained prompt supplies all 104 allowed names and requests exactly one label.
 
@@ -194,30 +269,57 @@ The parser lowercases, collapses whitespace, and strips edge punctuation/quotes.
 
 Recorded setup: Tesla T4, 4-bit NF4, float16 compute, batch 8, greedy decoding, maximum 16 new tokens, about 2.75 GB peak allocated GPU memory. Generation cost was about 276 ms/image on test. [Prompt selection](results/qwen_vl/selected_prompt.json).
 
-## Error analysis and reproducibility
+---
 
-![Ensemble confusion matrix](assets/figures/confusion_ensemble.png)
+## 🔍 Error analysis
 
-![Misclassified ensemble examples](assets/figures/misclassified_ensemble.jpg)
+![Ensemble confusion matrix](report_figures/figures/confusion_ensemble.png)
 
-![Correct ensemble examples](assets/figures/correct_ensemble.jpg)
+![Misclassified ensemble examples](report_figures/figures/misclassified_ensemble.jpg)
+
+<details>
+<summary>Correctly classified examples</summary>
+
+![Correct ensemble examples](report_figures/figures/correct_ensemble.jpg)
+
+</details>
 
 The ensemble correctly classified 3,287 of 3,712 test images. Its most frequent ordered confusion was **windflower to wild geranium (8 images)**. Similar petals, color, background, and rare-class support are plausible failure factors, not experimentally isolated causes. Per-class metrics and confusion tables are in [evaluation results](results/evaluation/).
 
+### Reproducibility
+
 A saved fresh-runtime check reloaded four selected checkpoints, verified hashes, and matched every CNN and the ensemble on **20 fixed images (20/20)**. This checks inference reproduction on a sample; it does not reproduce full training or validate every test probability. [Saved summary](results/reproducibility/summary.json).
 
-Limitations include one training seed, a small parameter sweep, unequal class support, partial backbone fine-tuning, strict Qwen parsing, and no ensemble-member ablation. RNN/LSTM are not used in this image project.
+The new local CPU pass also recomputes checkpoint hashes and reloads the selected custom CNN: its predictions match **20/20** on the fixed sample. Saved-probability ensemble fusion matches **3,712/3,712** saved decisions. These checks are distinct from the historical four-model report. See the [execution record](docs/notebook-execution.json).
 
-## Repository and complete local archive
+---
+
+## ✅ Conclusion
+
+- 🏆 **Best selected result:** weighted ensemble, 88.55% accuracy and 87.35% macro-F1.
+- ⚡ **Strong single-model choice:** ResNet-18, 87.02% accuracy at a recorded 6.3 ms/image.
+- 🧠 **Pretrained visual features** outperform learning from scratch in these experiments. Custom depth and longer training improve the scratch baseline.
+- 🧩 **Fusion trades compute for accuracy.** Validation chooses the reported rule; a higher test score does not justify changing it afterward.
+- 🚧 **Limits:** one training seed, a small parameter sweep, unequal class support, partial backbone fine-tuning, strict Qwen parsing, and no ensemble-member ablation. Similar petals and backgrounds remain difficult. These results measure this flower dataset, not unrestricted real-world identification.
+
+---
+
+## 🚀 Run it yourself
+
+### Repository layout
 
 ```text
 flower-classification/
   README.md
-  notebooks/                 Eight Colab source notebooks
-  assets/                    Figures and editable diagrams
-  results/                   Small saved evidence and experiment logs
-  docs/                      Setup, report, inventories, requirements
-  scripts/                   Documentation builder and verification
+  Notebooks/                 Eight notebooks with saved CPU outputs
+  data/                      Saved splits, class mapping, image audit
+  runs/                      Training configurations and epoch logs
+  results/                   Evaluation, Qwen answers, reproduction evidence
+  report_figures/            figures/, diagrams/, examples/
+  report/                    Original PDF/HTML report and assignment PDF
+  checkpoints/               External model files; README tracked, binaries ignored
+  docs/                      Colab setup, notebook guide, provenance inventories
+  scripts/                   Execution, documentation, verification tools
   archive/                   Complete local sources; excluded from Git
     local-project/           Original local Project snapshot
     drive/                   Complete original Drive hierarchy
@@ -228,7 +330,48 @@ flower-classification/
 
 `archive/` keeps all files locally; it is excluded from Git along with checkpoint/data binaries. The tracked inventory records Drive IDs, original paths, local destinations, checksums, and shortcut relationships. The old `runs/custom_cnn/selected_checkpoint.json` is historical and points to an early three-block run. **Final evaluation selection is recorded by `evaluation/selected_custom_cnn.json`**, which points to four-block epoch 24. Original artifacts are preserved unchanged.
 
-## Authors and provenance
+### Setup
+
+For Colab, follow [the path and dependency guide](docs/COLAB.md). Locally, use a compatible Python / PyTorch / torchvision environment:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements-cnn.txt
+pip install nbformat nbclient ipykernel
+```
+
+The recorded CPU execution used Python 3.9.6, torch 2.8.0 and torchvision 0.23.0. Qwen GPU dependencies are listed separately in `requirements-qwen.txt`; the [setup guide](docs/COLAB.md) records its historical environment.
+
+### Reproduce and discuss
+
+| Step | Notebook | CPU discussion outputs | Full compute stage |
+| --- | --- | --- | --- |
+| 00 | [Inspect data](Notebooks/00_Inspect_Drive_Dataset.ipynb) | Audit, DataFrame types, duplicate images | Full audit runs on CPU |
+| 01 | [Prepare data](Notebooks/01_Prepare_Data.ipynb) | Split checks, training statistics, preprocessing images | Preparation runs on CPU |
+| 02 | [Custom CNN](Notebooks/02_Custom_CNN.ipynb) | Model layers, parameter counts, saved experiment comparisons | `RUN_TRAINING=True` |
+| Optional | [Custom CNN v2](Notebooks/02b_Custom_CNN_v2.ipynb) | Candidate inspection; no completed v2 result | `RUN_TRAINING=True` |
+| 03 | [Transfer learning](Notebooks/03_Transfer_Learning.ipynb) | Trainable layers, saved frozen/fine-tuned comparisons | `RUN_TRAINING=True`, configure stage |
+| 04 | [Evaluate](Notebooks/04_Evaluate.ipynb) | Scores, plots, confusions, mistakes, fusion checks | `RUN_MODEL_INFERENCE=True` |
+| 05 | [Qwen-VL](Notebooks/05_QwenVL.ipynb) | Prompt comparison, actual answers, strict-parser checks | `RUN_GENERATION=True` |
+| 06 | [Reproduce](Notebooks/06_Reproducibility_Check.ipynb) | Hashes and actual custom-CNN 20-image inference | `RUN_REPRODUCTION=True` |
+
+**GitHub displays the saved cells and outputs.** Run cells in Colab or Jupyter. The saved CPU pass includes no new training, full pretrained-backbone inference or Qwen generation; historical training tables are labeled. See [why/how/what for each notebook](docs/NOTEBOOKS.md).
+
+```bash
+python scripts/execute_notebooks.py                # CPU path; needs external local artifacts
+python scripts/verify_package.py --skip-archive   # Verify tracked evidence and outputs
+```
+
+### Data and checkpoints
+
+The dataset ZIP and epoch checkpoints stay in the [original Drive folder](https://drive.google.com/drive/folders/1RqPkuIXBNf_ptqkRf8NK6UKU9BeuGSYw) and the complete local `archive/drive/` copy. They are excluded from Git. Restore the folder layout in [Colab setup](docs/COLAB.md) before execution. Saved CSVs, JSONs, plots and notebook outputs remain viewable without downloading the models.
+
+Pretrained checkpoints contain layer deltas: restore the matching ImageNet base weights before applying them. A continuation run also needs its starting checkpoint in the configured new-output directory. The [artifact inventory](docs/ARTIFACTS.md) records preserved files and checksums.
+
+---
+
+## 👥 Authors and provenance
 
 The original report credits Ezz ElDin Muhammed, Omar Mohamed, Marwan Osama, and Wassim Amr. Existing names and student IDs remain in the preserved report. Its fifth-member field is blank; this package does not invent a contributor. No project license has been selected; dataset and pretrained model terms remain separate.
 

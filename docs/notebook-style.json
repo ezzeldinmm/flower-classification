@@ -1,0 +1,123 @@
+{
+  "reference_repository": "https://github.com/ezzeldinmm/AI-text-detection",
+  "style": [
+    "numbered descriptive headings",
+    "short explanatory paragraphs before code",
+    "separate setup and settings",
+    "helpers split at function boundaries",
+    "Pandas tables and visible plots",
+    "explicit runtime and saved-result scope"
+  ],
+  "notebooks": [
+    {
+      "file": "00_Inspect_Drive_Dataset.ipynb",
+      "cells": 24,
+      "code_cells": 16
+    },
+    {
+      "file": "01_Prepare_Data.ipynb",
+      "cells": 31,
+      "code_cells": 22
+    },
+    {
+      "file": "02_Custom_CNN.ipynb",
+      "cells": 32,
+      "code_cells": 21
+    },
+    {
+      "file": "02b_Custom_CNN_v2.ipynb",
+      "cells": 36,
+      "code_cells": 24
+    },
+    {
+      "file": "03_Transfer_Learning.ipynb",
+      "cells": 33,
+      "code_cells": 22
+    },
+    {
+      "file": "04_Evaluate.ipynb",
+      "cells": 67,
+      "code_cells": 51
+    },
+    {
+      "file": "05_QwenVL.ipynb",
+      "cells": 45,
+      "code_cells": 29
+    },
+    {
+      "file": "06_Reproducibility_Check.ipynb",
+      "cells": 49,
+      "code_cells": 36
+    }
+  ],
+  "reference_notebooks": [],
+  "original_definition_checks": [
+    {
+      "file": "00_Inspect_Drive_Dataset.ipynb",
+      "original_definitions": 3,
+      "unchanged": true
+    },
+    {
+      "file": "01_Prepare_Data.ipynb",
+      "original_definitions": 9,
+      "unchanged": true
+    },
+    {
+      "file": "02_Custom_CNN.ipynb",
+      "original_definitions": 23,
+      "unchanged": true
+    },
+    {
+      "file": "02b_Custom_CNN_v2.ipynb",
+      "original_definitions": 22,
+      "unchanged": true
+    },
+    {
+      "file": "03_Transfer_Learning.ipynb",
+      "original_definitions": 26,
+      "unchanged": true
+    },
+    {
+      "file": "04_Evaluate.ipynb",
+      "original_definitions": 33,
+      "unchanged": true
+    },
+    {
+      "file": "05_QwenVL.ipynb",
+      "original_definitions": 16,
+      "unchanged": true
+    },
+    {
+      "file": "06_Reproducibility_Check.ipynb",
+      "original_definitions": 23,
+      "unchanged": true
+    }
+  ],
+  "readme_reference": {
+    "url": "https://github.com/ezzeldinmm/AI-text-detection/blob/main/README.md",
+    "blob_sha": "5c135ef99e05f83bb94a273034078d24a27ba4e0",
+    "adopted_structure": [
+      "centered title and badges",
+      "section navigation and emoji headings",
+      "comparison tables and figures",
+      "collapsible experiment details",
+      "key comparisons, conclusions and reproduction guide"
+    ]
+  },
+  "layout_reference": {
+    "url": "https://github.com/ezzeldinmm/AI-text-detection/tree/main",
+    "shared_folders": [
+      "Notebooks",
+      "data",
+      "runs",
+      "results",
+      "report_figures",
+      "report"
+    ],
+    "project_specific": [
+      "checkpoints (external files)",
+      "docs (setup and provenance)",
+      "scripts (project tooling)"
+    ]
+  }
+}

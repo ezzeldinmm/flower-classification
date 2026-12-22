@@ -1,0 +1,81 @@
+{
+  "notebooks": {
+    "01_Prepare_Data.ipynb": {
+      "completed_utc": "2026-12-22T18:37:22.451072+00:00",
+      "seconds": 24.34,
+      "executed_cells": 22,
+      "cells_with_outputs": 11,
+      "image_outputs": 1,
+      "error_outputs": 0
+    },
+    "02_Custom_CNN.ipynb": {
+      "completed_utc": "2026-12-22T18:37:25.332645+00:00",
+      "seconds": 2.88,
+      "executed_cells": 21,
+      "cells_with_outputs": 7,
+      "image_outputs": 1,
+      "error_outputs": 0
+    },
+    "02b_Custom_CNN_v2.ipynb": {
+      "completed_utc": "2026-12-22T18:37:28.531293+00:00",
+      "seconds": 3.2,
+      "executed_cells": 24,
+      "cells_with_outputs": 7,
+      "image_outputs": 0,
+      "error_outputs": 0
+    },
+    "03_Transfer_Learning.ipynb": {
+      "completed_utc": "2026-12-22T18:37:31.760163+00:00",
+      "seconds": 3.23,
+      "executed_cells": 22,
+      "cells_with_outputs": 7,
+      "image_outputs": 1,
+      "error_outputs": 0
+    },
+    "04_Evaluate.ipynb": {
+      "completed_utc": "2026-12-22T18:37:35.705134+00:00",
+      "seconds": 3.94,
+      "executed_cells": 51,
+      "cells_with_outputs": 11,
+      "image_outputs": 3,
+      "error_outputs": 0
+    },
+    "05_QwenVL.ipynb": {
+      "completed_utc": "2026-12-22T18:37:38.165272+00:00",
+      "seconds": 2.46,
+      "executed_cells": 29,
+      "cells_with_outputs": 8,
+      "image_outputs": 1,
+      "error_outputs": 0
+    },
+    "06_Reproducibility_Check.ipynb": {
+      "completed_utc": "2026-12-22T18:37:41.941739+00:00",
+      "seconds": 3.77,
+      "executed_cells": 36,
+      "cells_with_outputs": 7,
+      "image_outputs": 0,
+      "error_outputs": 0
+    },
+    "00_Inspect_Drive_Dataset.ipynb": {
+      "completed_utc": "2026-12-22T18:36:58.106688+00:00",
+      "seconds": 16.32,
+      "executed_cells": 16,
+      "cells_with_outputs": 10,
+      "image_outputs": 3,
+      "error_outputs": 0
+    }
+  },
+  "scope": "Real CPU data audit/preparation, model inspection, saved-result analysis, checkpoint hashes and custom-CNN 20-image inference. No new training, ImageNet-backbone inference or Qwen generation.",
+  "python": "3.9.6 (default, Nov 10 2026, 20:15:48) \n[Clang 21.0.0 (clang-2100.5.3.3)]",
+  "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+  "packages": {
+    "torch": "2.8.0",
+    "torchvision": "0.23.0",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "Pillow": "11.3.0",
+    "matplotlib": "3.9.4",
+    "nbclient": "0.10.2",
+    "ipykernel": "6.31.0"
+  }
+}

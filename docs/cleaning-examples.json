@@ -8,8 +8,8 @@
       "Data/train/93/d6e07e756c2ec79c82e4d8.png"
     ],
     "images": [
-      "assets/examples/duplicate-1-a.png",
-      "assets/examples/duplicate-1-b.png"
+      "report_figures/examples/duplicate-1-a.png",
+      "report_figures/examples/duplicate-1-b.png"
     ],
     "assigned_split": "Training",
     "source_file_sha256": [
@@ -27,8 +27,8 @@
       "Data/train/9/8212074c7d64af05e56500.png"
     ],
     "images": [
-      "assets/examples/duplicate-2-a.png",
-      "assets/examples/duplicate-2-b.png"
+      "report_figures/examples/duplicate-2-a.png",
+      "report_figures/examples/duplicate-2-b.png"
     ],
     "assigned_split": "Training",
     "source_file_sha256": [
