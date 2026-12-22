@@ -1,0 +1,15 @@
+{
+  "checkpoint": "epoch_001.pt",
+  "epoch": 1,
+  "train_loss": 4.690716981887817,
+  "train_accuracy": 0.0,
+  "val_loss": 4.6353981494903564,
+  "val_accuracy": 0.0,
+  "val_macro_f1": 0.0,
+  "train_seconds": 1.2765593139999964,
+  "validation_seconds": 0.274124380000103,
+  "device": "CPU",
+  "total_training_seconds": 1.2765593139999964,
+  "epochs_completed": 1,
+  "epochs_required": 1
+}

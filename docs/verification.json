@@ -1,0 +1,124 @@
+{
+  "checks": {
+    "notebooks": [
+      {
+        "file": "00_Inspect_Drive_Dataset.ipynb",
+        "cells": 10,
+        "cells_with_outputs": 0
+      },
+      {
+        "file": "01_Prepare_Data.ipynb",
+        "cells": 11,
+        "cells_with_outputs": 0
+      },
+      {
+        "file": "02_Custom_CNN.ipynb",
+        "cells": 11,
+        "cells_with_outputs": 0
+      },
+      {
+        "file": "02b_Custom_CNN_v2.ipynb",
+        "cells": 16,
+        "cells_with_outputs": 0
+      },
+      {
+        "file": "03_Transfer_Learning.ipynb",
+        "cells": 11,
+        "cells_with_outputs": 0
+      },
+      {
+        "file": "04_Evaluate.ipynb",
+        "cells": 19,
+        "cells_with_outputs": 0
+      },
+      {
+        "file": "05_QwenVL.ipynb",
+        "cells": 23,
+        "cells_with_outputs": 0
+      },
+      {
+        "file": "06_Reproducibility_Check.ipynb",
+        "cells": 13,
+        "cells_with_outputs": 0
+      }
+    ],
+    "test_metrics_recomputed": [
+      {
+        "model": "custom_cnn",
+        "images": 3712,
+        "correct": 2051,
+        "accuracy": 0.5525323275862069,
+        "macro_f1": 0.47856787627410624,
+        "invalid": 0
+      },
+      {
+        "model": "vgg16",
+        "images": 3712,
+        "correct": 3052,
+        "accuracy": 0.822198275862069,
+        "macro_f1": 0.8000417185042598,
+        "invalid": 0
+      },
+      {
+        "model": "resnet18",
+        "images": 3712,
+        "correct": 3230,
+        "accuracy": 0.8701508620689655,
+        "macro_f1": 0.8539458922648566,
+        "invalid": 0
+      },
+      {
+        "model": "googlenet",
+        "images": 3712,
+        "correct": 3135,
+        "accuracy": 0.8445581896551724,
+        "macro_f1": 0.8169945140126281,
+        "invalid": 0
+      },
+      {
+        "model": "ensemble",
+        "images": 3712,
+        "correct": 3287,
+        "accuracy": 0.8855064655172413,
+        "macro_f1": 0.8734765579110747,
+        "invalid": 0
+      },
+      {
+        "model": "qwen_vl",
+        "images": 3712,
+        "correct": 1805,
+        "accuracy": 0.48626077586206895,
+        "macro_f1": 0.38680460127038424,
+        "invalid": 96
+      }
+    ],
+    "split_integrity": {
+      "train": 10202,
+      "validation": 2551,
+      "classes_in_each": 104,
+      "overlapping_ids": 0,
+      "overlapping_exact_pixel_hashes": 0
+    },
+    "cleaning_examples": {
+      "real_duplicate_groups": 2,
+      "original_png_files_verified": 4,
+      "audit_membership_and_same_split": true
+    },
+    "relative_links": 41,
+    "drive_archive": {
+      "verified_files": 337,
+      "bytes": 4748442137,
+      "shortcut_entries": 1
+    },
+    "local_source_files": 84,
+    "git_candidates": {
+      "files": 305,
+      "bytes": 74387938,
+      "forbidden": [],
+      "over_100_mib": []
+    }
+  },
+  "errors": [],
+  "scope": "Artifact verification; no GPU training or model inference rerun.",
+  "passed": true
+}

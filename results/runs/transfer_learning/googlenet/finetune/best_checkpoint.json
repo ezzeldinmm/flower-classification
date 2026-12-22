@@ -1,0 +1,14 @@
+{
+  "epoch": 4,
+  "train_loss": 0.3286515398250797,
+  "train_accuracy": 0.9230543030778279,
+  "val_loss": 0.6848811022396978,
+  "val_accuracy": 0.8235985887887103,
+  "val_macro_f1": 0.8154425024986267,
+  "train_seconds": 57.666517544999806,
+  "validation_seconds": 13.757550836000064,
+  "device": "Tesla T4",
+  "checkpoint": "epoch_004.pt",
+  "epochs_completed": 5,
+  "total_training_seconds": 288.7172922570003
+}

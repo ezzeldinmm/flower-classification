@@ -1,0 +1,211 @@
+{
+  "generated_at": "2026-12-16 00:34:04",
+  "device": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "torchvision": "0.29.1+cu130",
+  "seed": 42,
+  "subset_size": 20,
+  "prob_tolerance": 0.001,
+  "subset_class_ids": [
+    7,
+    8,
+    13,
+    18,
+    38,
+    46,
+    50,
+    51,
+    56,
+    64,
+    66,
+    71,
+    74,
+    77,
+    78,
+    86,
+    88,
+    90,
+    93,
+    98
+  ],
+  "subset_test_indices": [
+    333,
+    364,
+    493,
+    672,
+    982,
+    1159,
+    1559,
+    1617,
+    1842,
+    1964,
+    1989,
+    2356,
+    2579,
+    2739,
+    2780,
+    3003,
+    3081,
+    3122,
+    3192,
+    3349
+  ],
+  "drive_checkpoint_links_used": {
+    "custom_cnn": false,
+    "vgg16": false,
+    "resnet18": false,
+    "googlenet": false
+  },
+  "checkpoints_staged": {
+    "custom_cnn": {
+      "source": "runs/custom_cnn/four_block_continuation/epoch_024.pt",
+      "source_sha256": "35923f08e770e83cf43597686c19e11c775db13b3680564fdad2e947f608ab66",
+      "local_sha256": "35923f08e770e83cf43597686c19e11c775db13b3680564fdad2e947f608ab66",
+      "bytes": 5029416,
+      "via": "mounted_drive_copy"
+    },
+    "vgg16": {
+      "source": "runs/transfer_learning/vgg16/finetune/epoch_005.pt",
+      "source_sha256": "89a77cfd3b4b749d377697079917f2bc0522254bbb705e283f8ea50e4f2063be",
+      "local_sha256": "89a77cfd3b4b749d377697079917f2bc0522254bbb705e283f8ea50e4f2063be",
+      "bytes": 90092748,
+      "via": "mounted_drive_copy"
+    },
+    "resnet18": {
+      "source": "runs/transfer_learning/resnet18/higher_weight_decay/epoch_003.pt",
+      "source_sha256": "43bfcc123b740ec910588022fc3a0abd57d576793807ab718822a0d40256136a",
+      "local_sha256": "43bfcc123b740ec910588022fc3a0abd57d576793807ab718822a0d40256136a",
+      "bytes": 101426521,
+      "via": "mounted_drive_copy"
+    },
+    "googlenet": {
+      "source": "runs/transfer_learning/googlenet/higher_weight_decay/epoch_005.pt",
+      "source_sha256": "d1b01a7b0bed3438838fcc88de968fa1e68d0741e0b72dd0f18c12d2f92fb82a",
+      "local_sha256": "d1b01a7b0bed3438838fcc88de968fa1e68d0741e0b72dd0f18c12d2f92fb82a",
+      "bytes": 29281675,
+      "via": "mounted_drive_copy"
+    }
+  },
+  "members": {
+    "custom_cnn": {
+      "checkpoint": "runs/custom_cnn/four_block_continuation/epoch_024.pt",
+      "selected_setting": "TTA + prior tau=0.45",
+      "tta": true,
+      "tau": 0.45,
+      "subset_size": 20,
+      "matches": 20,
+      "mismatches": 0,
+      "match_rate": 1.0,
+      "prob_max_abs_diff": 2.9263762379994063e-07,
+      "prob_tolerance": 0.001,
+      "predictions_match": true,
+      "probabilities_within_tolerance": true
+    },
+    "vgg16": {
+      "checkpoint": "runs/transfer_learning/vgg16/finetune/epoch_005.pt",
+      "selected_setting": "plain",
+      "tta": false,
+      "tau": 0.0,
+      "subset_size": 20,
+      "matches": 20,
+      "mismatches": 0,
+      "match_rate": 1.0,
+      "prob_max_abs_diff": 0.0,
+      "prob_tolerance": 0.001,
+      "predictions_match": true,
+      "probabilities_within_tolerance": true
+    },
+    "resnet18": {
+      "checkpoint": "runs/transfer_learning/resnet18/higher_weight_decay/epoch_003.pt",
+      "selected_setting": "plain",
+      "tta": false,
+      "tau": 0.0,
+      "subset_size": 20,
+      "matches": 20,
+      "mismatches": 0,
+      "match_rate": 1.0,
+      "prob_max_abs_diff": 2.6226043701171875e-06,
+      "prob_tolerance": 0.001,
+      "predictions_match": true,
+      "probabilities_within_tolerance": true
+    },
+    "googlenet": {
+      "checkpoint": "runs/transfer_learning/googlenet/higher_weight_decay/epoch_005.pt",
+      "selected_setting": "plain",
+      "tta": false,
+      "tau": 0.0,
+      "subset_size": 20,
+      "matches": 20,
+      "mismatches": 0,
+      "match_rate": 1.0,
+      "prob_max_abs_diff": 2.7418136596679688e-06,
+      "prob_tolerance": 0.001,
+      "predictions_match": true,
+      "probabilities_within_tolerance": true
+    }
+  },
+  "ensemble": {
+    "scheme": "weighted_prob",
+    "members": [
+      "custom_cnn",
+      "vgg16",
+      "resnet18",
+      "googlenet"
+    ],
+    "member_weights": {
+      "custom_cnn": 0.4737758789576549,
+      "vgg16": 0.7969950023095916,
+      "resnet18": 0.8567588431767275,
+      "googlenet": 0.8163810890931861
+    },
+    "subset_size": 20,
+    "matches": 20,
+    "mismatches": 0,
+    "match_rate": 1.0,
+    "predictions_match": true,
+    "saved_ensemble_csv_accuracy": 0.8855064655172413,
+    "saved_ensemble_csv_macro_f1": 0.8734765579110749,
+    "saved_ensemble_csv_metrics_match": true
+  },
+  "artifact_manifest": {
+    "path": "reproducibility/artifact_manifest.csv",
+    "files": 93,
+    "total_bytes": 258361548,
+    "areas": [
+      "evaluation",
+      "qwen_vl",
+      "reproducibility",
+      "selected_checkpoints",
+      "splits"
+    ],
+    "scope": "evaluation/, qwen_vl/, splits/, selected checkpoints, reproducibility/ (manifest itself and this summary excluded)"
+  },
+  "missing_required_artifacts": [],
+  "required_artifact_checklist": {
+    "evaluation": [
+      "summary.json",
+      "test_metrics.csv",
+      "ensemble_metrics.csv",
+      "ensemble_selected.json",
+      "selected_custom_cnn.json",
+      "top_confused_pairs.csv",
+      "worst_classes.csv",
+      "per_class_metrics_ensemble.csv",
+      "comparison_bar.png",
+      "inference_time_bar.png",
+      "confusion_ensemble.png",
+      "correct_ensemble.png",
+      "misclassified_ensemble.png",
+      "test_predictions_ensemble.csv"
+    ],
+    "qwen_vl": [
+      "summary.json",
+      "selected_prompt.json",
+      "test_metrics.json",
+      "test_predictions.csv",
+      "prompt_basic/val_metrics.json",
+      "prompt_constrained/val_metrics.json"
+    ]
+  },
+  "all_checks_passed": true
+}

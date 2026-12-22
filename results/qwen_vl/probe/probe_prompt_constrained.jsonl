@@ -1,0 +1,24 @@
+{"index": 0, "zip_member": "Data/train/0/01d73c99c732ea313428ab.png", "true_id": 0, "raw_output": "pink primrose", "parsed_id": 0, "valid": true, "seconds": 0.6899977858749935}
+{"index": 1, "zip_member": "Data/train/1/168f1b98d5209b948f76bb.png", "true_id": 1, "raw_output": "pink quill", "parsed_id": 92, "valid": true, "seconds": 0.6899977858749935}
+{"index": 2, "zip_member": "Data/train/10/06f864a4d16cb506a4a8a0.png", "true_id": 10, "raw_output": "yellow iris", "parsed_id": 14, "valid": true, "seconds": 0.6899977858749935}
+{"index": 3, "zip_member": "Data/train/100/3cd9e55636c0ac3d926c5b.png", "true_id": 100, "raw_output": "tiger lily", "parsed_id": 5, "valid": true, "seconds": 0.6899977858749935}
+{"index": 4, "zip_member": "Data/train/101/2aa268a8bedf99bd5e1957.png", "true_id": 101, "raw_output": "fire lily", "parsed_id": 20, "valid": true, "seconds": 0.6899977858749935}
+{"index": 5, "zip_member": "Data/train/102/09925ac427d9fb27f24873.png", "true_id": 102, "raw_output": "red tulip", "parsed_id": null, "valid": false, "seconds": 0.6899977858749935}
+{"index": 6, "zip_member": "Data/train/103/00a2f135331d9ce1e6eca2.png", "true_id": 103, "raw_output": "wild rose", "parsed_id": 103, "valid": true, "seconds": 0.6899977858749935}
+{"index": 7, "zip_member": "Data/train/11/16e2e46f0bf2e8b0dee7dd.png", "true_id": 11, "raw_output": "colt's foot", "parsed_id": 11, "valid": true, "seconds": 0.6899977858749935}
+{"index": 8, "zip_member": "Data/train/12/0eec3c120f44012b942812.png", "true_id": 12, "raw_output": "king protea", "parsed_id": 12, "valid": true, "seconds": 0.24304439137500822}
+{"index": 9, "zip_member": "Data/train/13/0172ccaa099f3e1ccce246.png", "true_id": 13, "raw_output": "spear thistle", "parsed_id": 13, "valid": true, "seconds": 0.24304439137500822}
+{"index": 10, "zip_member": "Data/train/14/0836fc68f9ecbca130da57.png", "true_id": 14, "raw_output": "yellow iris", "parsed_id": 14, "valid": true, "seconds": 0.24304439137500822}
+{"index": 11, "zip_member": "Data/train/15/5dcecbdedde3b031022192.png", "true_id": 15, "raw_output": "globe-flower", "parsed_id": 15, "valid": true, "seconds": 0.24304439137500822}
+{"index": 12, "zip_member": "Data/train/16/7790b4f9b8f03a7c2185a9.png", "true_id": 16, "raw_output": "purple coneflower", "parsed_id": 16, "valid": true, "seconds": 0.24304439137500822}
+{"index": 13, "zip_member": "Data/train/17/2a282f10a70aff2eae5597.png", "true_id": 17, "raw_output": "peruvian lily", "parsed_id": 17, "valid": true, "seconds": 0.24304439137500822}
+{"index": 14, "zip_member": "Data/train/18/0072120f6162877f918e85.png", "true_id": 18, "raw_output": "canterbury bells", "parsed_id": 2, "valid": true, "seconds": 0.24304439137500822}
+{"index": 15, "zip_member": "Data/train/19/24375be71eed725fa750be.png", "true_id": 19, "raw_output": "giant white arum lily", "parsed_id": 19, "valid": true, "seconds": 0.24304439137500822}
+{"index": 16, "zip_member": "Data/train/2/2603ab257cae0057a79f32.png", "true_id": 2, "raw_output": "canterbury bells", "parsed_id": 2, "valid": true, "seconds": 0.24352309287499452}
+{"index": 17, "zip_member": "Data/train/20/5d63b62c1ca7670d2176b2.png", "true_id": 20, "raw_output": "tiger lily", "parsed_id": 5, "valid": true, "seconds": 0.24352309287499452}
+{"index": 18, "zip_member": "Data/train/21/002aaf75e06a75a761d400.png", "true_id": 21, "raw_output": "globe-thistle", "parsed_id": null, "valid": false, "seconds": 0.24352309287499452}
+{"index": 19, "zip_member": "Data/train/22/2b82de2606851cbc38a437.png", "true_id": 22, "raw_output": "fritillary", "parsed_id": 22, "valid": true, "seconds": 0.24352309287499452}
+{"index": 20, "zip_member": "Data/train/23/4c188c8713df19a53c6ede.png", "true_id": 23, "raw_output": "red ginger", "parsed_id": 23, "valid": true, "seconds": 0.24352309287499452}
+{"index": 21, "zip_member": "Data/train/24/3bfd3afdd93097190b09ec.png", "true_id": 24, "raw_output": "purple coneflower", "parsed_id": 16, "valid": true, "seconds": 0.24352309287499452}
+{"index": 22, "zip_member": "Data/train/25/1449bfe3ddaf9f22a1aac3.png", "true_id": 25, "raw_output": "corn poppy", "parsed_id": 25, "valid": true, "seconds": 0.24352309287499452}
+{"index": 23, "zip_member": "Data/train/26/408e747a04dd2f085d89e0.png", "true_id": 26, "raw_output": "cautleya spicata", "parsed_id": 60, "valid": true, "seconds": 0.24352309287499452}

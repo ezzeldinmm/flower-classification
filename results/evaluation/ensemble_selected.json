@@ -1,0 +1,60 @@
+{
+  "selected_scheme": "weighted_prob",
+  "selection_rule": "highest validation macro-F1, tie-break validation accuracy; test metrics computed for all schemes for reporting only",
+  "members": [
+    "custom_cnn",
+    "vgg16",
+    "resnet18",
+    "googlenet"
+  ],
+  "member_val_macro_f1_weights": {
+    "custom_cnn": 0.4737758789576549,
+    "vgg16": 0.7969950023095916,
+    "resnet18": 0.8567588431767275,
+    "googlenet": 0.8163810890931861
+  },
+  "val_metrics": {
+    "accuracy": 0.8776950215601724,
+    "macro_f1": 0.8722087852904802
+  },
+  "test_metrics": {
+    "accuracy": 0.8855064655172413,
+    "macro_f1": 0.8734765579110749
+  },
+  "fusion_seconds": 0.006021874999987631,
+  "ensemble_inference_seconds": 107.16120505600003,
+  "all_schemes": [
+    {
+      "scheme": "equal_prob",
+      "val_accuracy": 0.8761270090160721,
+      "val_macro_f1": 0.8650963666378165,
+      "test_accuracy": 0.8860452586206896,
+      "test_macro_f1": 0.8756978597881404,
+      "selected": false
+    },
+    {
+      "scheme": "weighted_prob",
+      "val_accuracy": 0.8776950215601724,
+      "val_macro_f1": 0.8722087852904802,
+      "test_accuracy": 0.8855064655172413,
+      "test_macro_f1": 0.8734765579110749,
+      "selected": true
+    },
+    {
+      "scheme": "log_prob",
+      "val_accuracy": 0.875735005880047,
+      "val_macro_f1": 0.8663052441525851,
+      "test_accuracy": 0.8882004310344828,
+      "test_macro_f1": 0.8807702840065997,
+      "selected": false
+    },
+    {
+      "scheme": "majority_vote",
+      "val_accuracy": 0.8737749901999216,
+      "val_macro_f1": 0.8649352392338845,
+      "test_accuracy": 0.8873922413793104,
+      "test_macro_f1": 0.8744008368655589,
+      "selected": false
+    }
+  ]
+}

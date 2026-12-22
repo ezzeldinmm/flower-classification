@@ -1,0 +1,16 @@
+true_id,true_name,pred_id,pred_name,count,pct_of_true_class
+67,iris,4,wild geranium,63,0.27631578947368424
+53,sunflower,62,black-eyed susan,16,0.11940298507462686
+68,windflower,4,wild geranium,14,0.18421052631578946
+75,morning glory,4,wild geranium,14,0.15730337078651685
+75,morning glory,103,wild rose,14,0.15730337078651685
+4,wild geranium,103,wild rose,13,0.06341463414634146
+13,spear thistle,4,wild geranium,13,0.16883116883116883
+13,spear thistle,103,wild rose,13,0.16883116883116883
+103,wild rose,4,wild geranium,13,0.06018518518518518
+68,windflower,103,wild rose,12,0.15789473684210525
+0,pink primrose,4,wild geranium,11,0.13924050632911392
+53,sunflower,49,common dandelion,11,0.08208955223880597
+30,carnation,73,rose,10,0.3225806451612903
+67,iris,0,pink primrose,10,0.043859649122807015
+10,snapdragon,103,wild rose,9,0.225

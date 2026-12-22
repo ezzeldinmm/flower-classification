@@ -1,0 +1,30 @@
+{
+  "archive_name": "Copy of DL_Final_Project.zip",
+  "archive_bytes": 1179318526,
+  "archive_members_by_extension": {
+    ".png": 16465,
+    ".txt": 1
+  },
+  "declared_uncompressed_bytes": 1175338477,
+  "class_count": 104,
+  "split_totals_from_zip_index": {
+    "train": 12753,
+    "test": 3712
+  },
+  "test_labels_source": "Numeric class folders mapped by Data/Classes.txt",
+  "test_images_decoded": 0,
+  "readable_training_images": 12753,
+  "unreadable_training_images": 0,
+  "training_classes_with_no_readable_images": [],
+  "training_modes": {
+    "RGB": 12753
+  },
+  "training_dimensions": {
+    "192x192": 12753
+  },
+  "training_aspect_ratio_min": 1.0,
+  "training_aspect_ratio_max": 1.0,
+  "training_duplicate_groups": 11,
+  "training_images_in_duplicate_groups": 22,
+  "training_duplicate_groups_with_conflicting_labels": 0
+}

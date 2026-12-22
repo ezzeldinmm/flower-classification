@@ -1,0 +1,23 @@
+{
+  "stage": "finetune",
+  "learning_rate": 3e-05,
+  "weight_decay": 0.0001,
+  "epochs": 5,
+  "model": "resnet18",
+  "run_id": "lower_lr",
+  "seed": 42,
+  "batch_size": 32,
+  "image_size": 224,
+  "num_classes": 104,
+  "amp": true,
+  "root_layers": [
+    "fc",
+    "layer4"
+  ],
+  "weights": "ResNet18_Weights.IMAGENET1K_V1",
+  "weights_url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+  "torchvision_version": "0.29.1+cu130",
+  "split_fingerprint": "853180bcea8332c17d9ebee71912b5e21ca6ef5ede26a87f66ec8ca4e976203e",
+  "archive_fingerprint": "dccc48a28593f3374d6e8c1943a8e0c7c1cac5e67de50d796349f3407e123695",
+  "frozen_checkpoint": "frozen/epoch_003.pt"
+}

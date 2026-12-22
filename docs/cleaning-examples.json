@@ -1,0 +1,40 @@
+[
+  {
+    "class_id": 93,
+    "class_name": "foxglove",
+    "rgb_sha256": "01866d2a2f39e6602278fde84cb45ee6382eba18506fa0e1ecf157614c20674b",
+    "source_members": [
+      "Data/train/93/5e37cb0441122a7e888beb.png",
+      "Data/train/93/d6e07e756c2ec79c82e4d8.png"
+    ],
+    "images": [
+      "assets/examples/duplicate-1-a.png",
+      "assets/examples/duplicate-1-b.png"
+    ],
+    "assigned_split": "Training",
+    "source_file_sha256": [
+      "880d7819aee7f7f7806f02606e7e04ae9202488f94b4a4c3028ed1bb680d8bfe",
+      "880d7819aee7f7f7806f02606e7e04ae9202488f94b4a4c3028ed1bb680d8bfe"
+    ],
+    "fingerprint_scheme": "SHA256(dimensions + RGB format prefix + decoded RGB bytes)"
+  },
+  {
+    "class_id": 9,
+    "class_name": "globe thistle",
+    "rgb_sha256": "2e2141ea5ab16ef5f03665d8b64f62c5160e26c426863d53f7e24d97f9143e8e",
+    "source_members": [
+      "Data/train/9/3490494fb57e07e8e5a7be.png",
+      "Data/train/9/8212074c7d64af05e56500.png"
+    ],
+    "images": [
+      "assets/examples/duplicate-2-a.png",
+      "assets/examples/duplicate-2-b.png"
+    ],
+    "assigned_split": "Training",
+    "source_file_sha256": [
+      "3742aa91225e32e7b7d20c4c3b34111d64a6dd52c5f0d4a3215a1d5b6c41ebd2",
+      "3742aa91225e32e7b7d20c4c3b34111d64a6dd52c5f0d4a3215a1d5b6c41ebd2"
+    ],
+    "fingerprint_scheme": "SHA256(dimensions + RGB format prefix + decoded RGB bytes)"
+  }
+]

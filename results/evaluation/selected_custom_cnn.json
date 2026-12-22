@@ -1,0 +1,20 @@
+{
+  "selected": "custom_cnn",
+  "selection_rule": "highest validation macro-F1 (then accuracy) among custom-CNN candidates after validation-only post-hoc tuning",
+  "candidates": {
+    "custom_cnn": {
+      "checkpoint": "runs/custom_cnn/four_block_continuation/epoch_024.pt",
+      "val_accuracy_plain": 0.5488043904351235,
+      "val_macro_f1_plain": 0.45804474585621485,
+      "selected_setting": "TTA + prior tau=0.45",
+      "val_accuracy": 0.555860446883575,
+      "val_macro_f1": 0.4737758789576549
+    }
+  },
+  "ensemble_members": [
+    "custom_cnn",
+    "vgg16",
+    "resnet18",
+    "googlenet"
+  ]
+}

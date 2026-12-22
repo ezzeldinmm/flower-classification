@@ -1,0 +1,20 @@
+{
+  "status": "max_epoch_reached",
+  "best_checkpoint_relative_to_custom_cnn": "baseline_continuation/epoch_015.pt",
+  "best": {
+    "epoch": 15,
+    "train_loss": 2.4406592603338346,
+    "train_accuracy": 0.3578710056851598,
+    "val_loss": 2.361071951947274,
+    "val_accuracy": 0.39317914543316346,
+    "val_macro_f1": 0.2766318917274475,
+    "train_seconds": 60.83859202000008,
+    "validation_seconds": 12.051144929999964,
+    "device": "Tesla T4"
+  },
+  "baseline_best_val_macro_f1": 0.1794523298740387,
+  "macro_f1_change": 0.09717956185340881,
+  "last_epoch": 16,
+  "consecutive_continuation_epochs_without_higher_f1": 1,
+  "additional_training_seconds": 529.6017933240001
+}

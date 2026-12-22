@@ -1,0 +1,16 @@
+{
+  "augment": false,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "epochs": 24,
+  "batch_size": 32,
+  "run_id": "four_block_continuation",
+  "seed": 42,
+  "image_size": 224,
+  "num_classes": 104,
+  "model_version": "four_block_cnn_v1",
+  "split_fingerprint": "be4a8f0d0020c865f9ebadbc86b40c383fb2af1e24b9cd278635762c9c183e8a",
+  "archive_fingerprint": "dccc48a28593f3374d6e8c1943a8e0c7c1cac5e67de50d796349f3407e123695",
+  "patience": 4,
+  "source_checkpoint": "four_block_no_augmentation/epoch_016.pt"
+}

@@ -1,0 +1,8 @@
+# Colab normally supplies a matched torch/torchvision pair. See docs/COLAB.md.
+# This is a dependency list, not a tested environment lockfile.
+torch
+torchvision
+numpy
+Pillow
+matplotlib
+

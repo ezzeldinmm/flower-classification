@@ -1,0 +1,12 @@
+{
+  "prompt_key": "prompt_constrained",
+  "images": 24,
+  "avg_seconds_per_image": 0.39218842337499876,
+  "wall_seconds": 9.589132477000021,
+  "device": "Tesla T4",
+  "peak_allocated_gb": 2.753,
+  "peak_reserved_gb": 2.902,
+  "projected_validation_seconds_per_prompt": 1000.4726680296218,
+  "projected_validation_seconds_both_prompts": 2000.9453360592436,
+  "projected_test_seconds": 1455.8034275679954
+}

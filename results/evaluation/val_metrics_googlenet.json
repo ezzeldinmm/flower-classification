@@ -1,0 +1,32 @@
+{
+  "display": "GoogLeNet",
+  "family": "googlenet",
+  "checkpoint": "runs/transfer_learning/googlenet/higher_weight_decay/epoch_005.pt",
+  "parameters": 5706504,
+  "plain": {
+    "accuracy": 0.8271266170129361,
+    "macro_f1": 0.8163810890931861
+  },
+  "final": {
+    "accuracy": 0.8271266170129361,
+    "macro_f1": 0.8163810890931861
+  },
+  "final_option": {
+    "tta": false,
+    "tau": 0.0,
+    "label": "plain",
+    "accuracy": 0.8271266170129361,
+    "macro_f1": 0.8163810890931861
+  },
+  "posthoc_log": [
+    {
+      "tta": false,
+      "tau": 0.0,
+      "label": "plain",
+      "accuracy": 0.8271266170129361,
+      "macro_f1": 0.8163810890931861
+    }
+  ],
+  "reproduced": true,
+  "best_val_option": "plain"
+}

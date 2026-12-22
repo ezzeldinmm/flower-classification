@@ -1,0 +1,2 @@
+epoch,train_loss,train_accuracy,val_loss,val_accuracy,val_macro_f1,train_seconds,validation_seconds,device
+1,4.690716981887817,0.0,4.6353981494903564,0.0,0.0,1.2765593139999964,0.274124380000103,CPU

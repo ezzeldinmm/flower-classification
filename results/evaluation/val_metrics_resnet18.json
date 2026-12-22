@@ -1,0 +1,32 @@
+{
+  "display": "ResNet-18",
+  "family": "resnet18",
+  "checkpoint": "runs/transfer_learning/resnet18/higher_weight_decay/epoch_003.pt",
+  "parameters": 11229864,
+  "plain": {
+    "accuracy": 0.8557428459427675,
+    "macro_f1": 0.8567588431767275
+  },
+  "final": {
+    "accuracy": 0.8557428459427675,
+    "macro_f1": 0.8567588431767275
+  },
+  "final_option": {
+    "tta": false,
+    "tau": 0.0,
+    "label": "plain",
+    "accuracy": 0.8557428459427675,
+    "macro_f1": 0.8567588431767275
+  },
+  "posthoc_log": [
+    {
+      "tta": false,
+      "tau": 0.0,
+      "label": "plain",
+      "accuracy": 0.8557428459427675,
+      "macro_f1": 0.8567588431767275
+    }
+  ],
+  "reproduced": true,
+  "best_val_option": "plain"
+}

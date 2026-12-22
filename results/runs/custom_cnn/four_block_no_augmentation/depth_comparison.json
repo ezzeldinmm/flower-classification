@@ -1,0 +1,40 @@
+{
+  "status": "complete",
+  "epoch_cap": 16,
+  "three_block": {
+    "parameters": 106888,
+    "epochs_completed": 16,
+    "best": {
+      "epoch": 15,
+      "train_loss": 2.4406592603338346,
+      "train_accuracy": 0.3578710056851598,
+      "val_loss": 2.361071951947274,
+      "val_accuracy": 0.39317914543316346,
+      "val_macro_f1": 0.2766318917274475,
+      "train_seconds": 60.83859202000008,
+      "validation_seconds": 12.051144929999964,
+      "device": "Tesla T4"
+    },
+    "checkpoint_relative_to_custom_cnn": "baseline_continuation/epoch_015.pt",
+    "total_training_seconds": 1020.0517126400006
+  },
+  "four_block": {
+    "parameters": 415624,
+    "epochs_completed": 16,
+    "best": {
+      "epoch": 15,
+      "train_loss": 1.9042205551843319,
+      "train_accuracy": 0.49029602038815917,
+      "val_loss": 1.9542376474509844,
+      "val_accuracy": 0.5037240297922383,
+      "val_macro_f1": 0.40723034739494324,
+      "train_seconds": 59.71953953299999,
+      "validation_seconds": 11.788608235000083,
+      "device": "Tesla T4"
+    },
+    "checkpoint_relative_to_custom_cnn": "four_block_no_augmentation/epoch_015.pt",
+    "total_training_seconds": 980.7764620240005
+  },
+  "macro_f1_delta": 0.13059845566749573,
+  "accuracy_delta": 0.11054488435907484
+}

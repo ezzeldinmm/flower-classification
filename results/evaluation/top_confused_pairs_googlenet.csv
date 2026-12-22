@@ -1,0 +1,16 @@
+true_id,true_name,pred_id,pred_name,count,pct_of_true_class
+68,windflower,4,wild geranium,11,0.14473684210526316
+103,wild rose,4,wild geranium,9,0.041666666666666664
+51,wild pansy,4,wild geranium,8,0.26666666666666666
+95,camellia,73,rose,8,0.21621621621621623
+67,iris,4,wild geranium,7,0.03070175438596491
+73,rose,102,common tulip,6,0.04477611940298507
+56,gaura,4,wild geranium,5,0.19230769230769232
+102,common tulip,73,rose,5,0.043859649122807015
+31,garden phlox,52,primula,4,0.5714285714285714
+46,marigold,70,gazania,4,0.10810810810810811
+68,windflower,103,wild rose,4,0.05263157894736842
+73,rose,95,camellia,4,0.029850746268656716
+75,morning glory,103,wild rose,4,0.0449438202247191
+87,cyclamen ,102,common tulip,4,0.09302325581395349
+0,pink primrose,4,wild geranium,3,0.0379746835443038

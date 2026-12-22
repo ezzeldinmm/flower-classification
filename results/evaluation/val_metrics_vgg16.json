@@ -1,0 +1,32 @@
+{
+  "display": "VGG-16",
+  "family": "vgg16",
+  "checkpoint": "runs/transfer_learning/vgg16/finetune/epoch_005.pt",
+  "parameters": 134686632,
+  "plain": {
+    "accuracy": 0.8165425323402588,
+    "macro_f1": 0.7969950023095916
+  },
+  "final": {
+    "accuracy": 0.8165425323402588,
+    "macro_f1": 0.7969950023095916
+  },
+  "final_option": {
+    "tta": false,
+    "tau": 0.0,
+    "label": "plain",
+    "accuracy": 0.8165425323402588,
+    "macro_f1": 0.7969950023095916
+  },
+  "posthoc_log": [
+    {
+      "tta": false,
+      "tau": 0.0,
+      "label": "plain",
+      "accuracy": 0.8165425323402588,
+      "macro_f1": 0.7969950023095916
+    }
+  ],
+  "reproduced": true,
+  "best_val_option": "plain"
+}

@@ -1,0 +1,7 @@
+{
+  "run_id": "no_augmentation",
+  "checkpoint": "no_augmentation/epoch_007.pt",
+  "split_fingerprint": "be4a8f0d0020c865f9ebadbc86b40c383fb2af1e24b9cd278635762c9c183e8a",
+  "validation_macro_f1": 0.1794523298740387,
+  "validation_loss": 2.65129333979847
+}

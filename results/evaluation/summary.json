@@ -1,0 +1,417 @@
+{
+  "generated_at": "2026-12-16 00:30:30",
+  "protocol": {
+    "seed": 42,
+    "image_size": 224,
+    "batch_size": 32,
+    "warmup_batches": 10,
+    "device": "Tesla T4",
+    "torch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130",
+    "val_metric_tolerance": 0.01,
+    "tta_enabled": true,
+    "tau_grid": [
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "timing": "inference_seconds = timed end-to-end test pass (decode + preprocessing + forward + softmax), ms_per_image = 1000 * inference_seconds / 3712; forward_seconds = GPU-synchronised forward + softmax; ensemble inference_seconds = sum of member inference_seconds + measured fusion time"
+  },
+  "dataset": {
+    "train": 10202,
+    "validation": 2551,
+    "test": 3712,
+    "classes": 104
+  },
+  "test_images_per_class": {
+    "min": 5,
+    "max": 228,
+    "median": 25
+  },
+  "selected_custom_cnn": {
+    "selected": "custom_cnn",
+    "selection_rule": "highest validation macro-F1 (then accuracy) among custom-CNN candidates after validation-only post-hoc tuning",
+    "candidates": {
+      "custom_cnn": {
+        "checkpoint": "runs/custom_cnn/four_block_continuation/epoch_024.pt",
+        "val_accuracy_plain": 0.5488043904351235,
+        "val_macro_f1_plain": 0.45804474585621485,
+        "selected_setting": "TTA + prior tau=0.45",
+        "val_accuracy": 0.555860446883575,
+        "val_macro_f1": 0.4737758789576549
+      }
+    },
+    "ensemble_members": [
+      "custom_cnn",
+      "vgg16",
+      "resnet18",
+      "googlenet"
+    ]
+  },
+  "ensemble": {
+    "selected_scheme": "weighted_prob",
+    "selection_rule": "highest validation macro-F1, tie-break validation accuracy; test metrics computed for all schemes for reporting only",
+    "members": [
+      "custom_cnn",
+      "vgg16",
+      "resnet18",
+      "googlenet"
+    ],
+    "member_val_macro_f1_weights": {
+      "custom_cnn": 0.4737758789576549,
+      "vgg16": 0.7969950023095916,
+      "resnet18": 0.8567588431767275,
+      "googlenet": 0.8163810890931861
+    },
+    "val_metrics": {
+      "accuracy": 0.8776950215601724,
+      "macro_f1": 0.8722087852904802
+    },
+    "test_metrics": {
+      "accuracy": 0.8855064655172413,
+      "macro_f1": 0.8734765579110749
+    },
+    "fusion_seconds": 0.006021874999987631,
+    "ensemble_inference_seconds": 107.16120505600003,
+    "all_schemes": [
+      {
+        "scheme": "equal_prob",
+        "val_accuracy": 0.8761270090160721,
+        "val_macro_f1": 0.8650963666378165,
+        "test_accuracy": 0.8860452586206896,
+        "test_macro_f1": 0.8756978597881404,
+        "selected": false
+      },
+      {
+        "scheme": "weighted_prob",
+        "val_accuracy": 0.8776950215601724,
+        "val_macro_f1": 0.8722087852904802,
+        "test_accuracy": 0.8855064655172413,
+        "test_macro_f1": 0.8734765579110749,
+        "selected": true
+      },
+      {
+        "scheme": "log_prob",
+        "val_accuracy": 0.875735005880047,
+        "val_macro_f1": 0.8663052441525851,
+        "test_accuracy": 0.8882004310344828,
+        "test_macro_f1": 0.8807702840065997,
+        "selected": false
+      },
+      {
+        "scheme": "majority_vote",
+        "val_accuracy": 0.8737749901999216,
+        "val_macro_f1": 0.8649352392338845,
+        "test_accuracy": 0.8873922413793104,
+        "test_macro_f1": 0.8744008368655589,
+        "selected": false
+      }
+    ]
+  },
+  "models": {
+    "custom_cnn": {
+      "display": "Custom CNN (4-block)",
+      "checkpoint": "runs/custom_cnn/four_block_continuation/epoch_024.pt",
+      "parameters": 415624,
+      "validation_plain": {
+        "accuracy": 0.5488043904351235,
+        "macro_f1": 0.45804474585621485
+      },
+      "validation_selected_setting": {
+        "tta": true,
+        "tau": 0.45,
+        "label": "TTA + prior tau=0.45",
+        "accuracy": 0.555860446883575,
+        "macro_f1": 0.4737758789576549
+      },
+      "validation_final": {
+        "accuracy": 0.555860446883575,
+        "macro_f1": 0.4737758789576549
+      },
+      "test": {
+        "accuracy": 0.5525323275862069,
+        "macro_f1": 0.47856787627410624,
+        "inference_seconds": 23.06289303599999,
+        "forward_seconds": 5.332442633000085,
+        "ms_per_image": 6.213063856681032,
+        "forward_ms_per_image": 1.4365416575970054,
+        "tta": true,
+        "tau": 0.45,
+        "selected_setting": "TTA + prior tau=0.45",
+        "included_in_ensemble": true
+      }
+    },
+    "vgg16": {
+      "display": "VGG-16",
+      "checkpoint": "runs/transfer_learning/vgg16/finetune/epoch_005.pt",
+      "parameters": 134686632,
+      "validation_plain": {
+        "accuracy": 0.8165425323402588,
+        "macro_f1": 0.7969950023095916
+      },
+      "validation_selected_setting": {
+        "tta": false,
+        "tau": 0.0,
+        "label": "plain",
+        "accuracy": 0.8165425323402588,
+        "macro_f1": 0.7969950023095916
+      },
+      "validation_final": {
+        "accuracy": 0.8165425323402588,
+        "macro_f1": 0.7969950023095916
+      },
+      "test": {
+        "accuracy": 0.822198275862069,
+        "macro_f1": 0.8000417185042598,
+        "inference_seconds": 36.229720731999976,
+        "forward_seconds": 17.832873088000213,
+        "ms_per_image": 9.760161835129303,
+        "forward_ms_per_image": 4.804114517241437,
+        "tta": false,
+        "tau": 0.0,
+        "selected_setting": "plain",
+        "included_in_ensemble": true
+      }
+    },
+    "resnet18": {
+      "display": "ResNet-18",
+      "checkpoint": "runs/transfer_learning/resnet18/higher_weight_decay/epoch_003.pt",
+      "parameters": 11229864,
+      "validation_plain": {
+        "accuracy": 0.8557428459427675,
+        "macro_f1": 0.8567588431767275
+      },
+      "validation_selected_setting": {
+        "tta": false,
+        "tau": 0.0,
+        "label": "plain",
+        "accuracy": 0.8557428459427675,
+        "macro_f1": 0.8567588431767275
+      },
+      "validation_final": {
+        "accuracy": 0.8557428459427675,
+        "macro_f1": 0.8567588431767275
+      },
+      "test": {
+        "accuracy": 0.8701508620689655,
+        "macro_f1": 0.8539458922648568,
+        "inference_seconds": 23.47978148699997,
+        "forward_seconds": 4.4495448330000045,
+        "ms_per_image": 6.325372167834043,
+        "forward_ms_per_image": 1.1986920347521564,
+        "tta": false,
+        "tau": 0.0,
+        "selected_setting": "plain",
+        "included_in_ensemble": true
+      }
+    },
+    "googlenet": {
+      "display": "GoogLeNet",
+      "checkpoint": "runs/transfer_learning/googlenet/higher_weight_decay/epoch_005.pt",
+      "parameters": 5706504,
+      "validation_plain": {
+        "accuracy": 0.8271266170129361,
+        "macro_f1": 0.8163810890931861
+      },
+      "validation_selected_setting": {
+        "tta": false,
+        "tau": 0.0,
+        "label": "plain",
+        "accuracy": 0.8271266170129361,
+        "macro_f1": 0.8163810890931861
+      },
+      "validation_final": {
+        "accuracy": 0.8271266170129361,
+        "macro_f1": 0.8163810890931861
+      },
+      "test": {
+        "accuracy": 0.8445581896551724,
+        "macro_f1": 0.8169945140126281,
+        "inference_seconds": 24.382787926000105,
+        "forward_seconds": 5.641433760999348,
+        "ms_per_image": 6.5686389886853735,
+        "forward_ms_per_image": 1.5197828019933588,
+        "tta": false,
+        "tau": 0.0,
+        "selected_setting": "plain",
+        "included_in_ensemble": true
+      }
+    }
+  },
+  "ensemble_test": {
+    "scheme": "weighted_prob",
+    "members": [
+      "custom_cnn",
+      "vgg16",
+      "resnet18",
+      "googlenet"
+    ],
+    "accuracy": 0.8855064655172413,
+    "macro_f1": 0.8734765579110749,
+    "inference_seconds": 107.16120505600003,
+    "forward_seconds": 33.26231618999964,
+    "ms_per_image": 28.868859120689663
+  },
+  "error_analysis": {
+    "custom_cnn": {
+      "worst_class_f1_mean": 0.0,
+      "classes_below_0.5_f1": 50,
+      "top_pair": {
+        "true_id": 67,
+        "true_name": "iris",
+        "pred_id": 4,
+        "pred_name": "wild geranium",
+        "count": 63,
+        "pct_of_true_class": 0.27631578947368424
+      }
+    },
+    "vgg16": {
+      "worst_class_f1_mean": 0.5325972440258154,
+      "classes_below_0.5_f1": 3,
+      "top_pair": {
+        "true_id": 68,
+        "true_name": "windflower",
+        "pred_id": 4,
+        "pred_name": "wild geranium",
+        "count": 12,
+        "pct_of_true_class": 0.15789473684210525
+      }
+    },
+    "resnet18": {
+      "worst_class_f1_mean": 0.5794179894179894,
+      "classes_below_0.5_f1": 3,
+      "top_pair": {
+        "true_id": 4,
+        "true_name": "wild geranium",
+        "pred_id": 103,
+        "pred_name": "wild rose",
+        "count": 12,
+        "pct_of_true_class": 0.05853658536585366
+      }
+    },
+    "googlenet": {
+      "worst_class_f1_mean": 0.43873662285426984,
+      "classes_below_0.5_f1": 4,
+      "top_pair": {
+        "true_id": 68,
+        "true_name": "windflower",
+        "pred_id": 4,
+        "pred_name": "wild geranium",
+        "count": 11,
+        "pct_of_true_class": 0.14473684210526316
+      }
+    },
+    "ensemble": {
+      "worst_class_f1_mean": 0.6468600183845192,
+      "classes_below_0.5_f1": 2,
+      "top_pair": {
+        "true_id": 68,
+        "true_name": "windflower",
+        "pred_id": 4,
+        "pred_name": "wild geranium",
+        "count": 8,
+        "pct_of_true_class": 0.10526315789473684
+      }
+    }
+  },
+  "grids": {
+    "resnet18": {
+      "correct_grid": true,
+      "misclassified_grid": true,
+      "correct_count": 3230,
+      "incorrect_count": 482
+    },
+    "ensemble": {
+      "correct_grid": true,
+      "misclassified_grid": true,
+      "correct_count": 3287,
+      "incorrect_count": 425
+    }
+  },
+  "qwen_vl": {
+    "test_metrics_available": true,
+    "path": "qwen_vl/test_metrics.json"
+  },
+  "files": [
+    "comparison_bar.png",
+    "confusion_custom_cnn.png",
+    "confusion_custom_cnn_counts.csv",
+    "confusion_custom_cnn_normalized.csv",
+    "confusion_ensemble.png",
+    "confusion_ensemble_counts.csv",
+    "confusion_ensemble_normalized.csv",
+    "confusion_googlenet.png",
+    "confusion_googlenet_counts.csv",
+    "confusion_googlenet_normalized.csv",
+    "confusion_resnet18.png",
+    "confusion_resnet18_counts.csv",
+    "confusion_resnet18_normalized.csv",
+    "confusion_vgg16.png",
+    "confusion_vgg16_counts.csv",
+    "confusion_vgg16_normalized.csv",
+    "correct_ensemble.png",
+    "correct_resnet18.png",
+    "ensemble_metrics.csv",
+    "ensemble_selected.json",
+    "inference_time_bar.png",
+    "misclassified_ensemble.png",
+    "misclassified_resnet18.png",
+    "per_class_metrics_custom_cnn.csv",
+    "per_class_metrics_ensemble.csv",
+    "per_class_metrics_ensemble_headline.csv",
+    "per_class_metrics_googlenet.csv",
+    "per_class_metrics_resnet18.csv",
+    "per_class_metrics_vgg16.csv",
+    "selected_custom_cnn.json",
+    "test_labels.npy",
+    "test_manifest.csv",
+    "test_metrics.csv",
+    "test_predictions_custom_cnn.csv",
+    "test_predictions_ensemble.csv",
+    "test_predictions_googlenet.csv",
+    "test_predictions_resnet18.csv",
+    "test_predictions_vgg16.csv",
+    "test_probs_custom_cnn.npy",
+    "test_probs_googlenet.npy",
+    "test_probs_resnet18.npy",
+    "test_probs_vgg16.npy",
+    "top_confused_pairs.csv",
+    "top_confused_pairs_custom_cnn.csv",
+    "top_confused_pairs_ensemble.csv",
+    "top_confused_pairs_googlenet.csv",
+    "top_confused_pairs_resnet18.csv",
+    "top_confused_pairs_vgg16.csv",
+    "val_labels.npy",
+    "val_metrics_custom_cnn.json",
+    "val_metrics_googlenet.json",
+    "val_metrics_resnet18.json",
+    "val_metrics_vgg16.json",
+    "val_probs_custom_cnn.npy",
+    "val_probs_googlenet.npy",
+    "val_probs_resnet18.npy",
+    "val_probs_vgg16.npy",
+    "worst_classes.csv",
+    "worst_classes_custom_cnn.csv",
+    "worst_classes_ensemble.csv",
+    "worst_classes_googlenet.csv",
+    "worst_classes_resnet18.csv",
+    "worst_classes_vgg16.csv"
+  ]
+}

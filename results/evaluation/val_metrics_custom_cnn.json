@@ -1,0 +1,179 @@
+{
+  "display": "Custom CNN (4-block)",
+  "family": "custom_cnn_v1",
+  "checkpoint": "runs/custom_cnn/four_block_continuation/epoch_024.pt",
+  "parameters": 415624,
+  "plain": {
+    "accuracy": 0.5488043904351235,
+    "macro_f1": 0.45804474585621485
+  },
+  "final": {
+    "accuracy": 0.555860446883575,
+    "macro_f1": 0.4737758789576549
+  },
+  "final_option": {
+    "tta": true,
+    "tau": 0.45,
+    "label": "TTA + prior tau=0.45",
+    "accuracy": 0.555860446883575,
+    "macro_f1": 0.4737758789576549
+  },
+  "posthoc_log": [
+    {
+      "tta": false,
+      "tau": 0.0,
+      "label": "plain",
+      "accuracy": 0.5488043904351235,
+      "macro_f1": 0.45804474585621485
+    },
+    {
+      "tta": true,
+      "tau": 0.0,
+      "label": "TTA",
+      "accuracy": 0.5491963935711486,
+      "macro_f1": 0.45545499176672
+    },
+    {
+      "tta": true,
+      "tau": 0.05,
+      "label": "TTA + prior tau=0.05",
+      "accuracy": 0.5515484123872991,
+      "macro_f1": 0.45615580874729356
+    },
+    {
+      "tta": true,
+      "tau": 0.1,
+      "label": "TTA + prior tau=0.10",
+      "accuracy": 0.5542924343394747,
+      "macro_f1": 0.46132037180178237
+    },
+    {
+      "tta": true,
+      "tau": 0.15,
+      "label": "TTA + prior tau=0.15",
+      "accuracy": 0.555860446883575,
+      "macro_f1": 0.4628716879823419
+    },
+    {
+      "tta": true,
+      "tau": 0.2,
+      "label": "TTA + prior tau=0.20",
+      "accuracy": 0.5566444531556253,
+      "macro_f1": 0.4665597226174745
+    },
+    {
+      "tta": true,
+      "tau": 0.25,
+      "label": "TTA + prior tau=0.25",
+      "accuracy": 0.5574284594276754,
+      "macro_f1": 0.468517715077718
+    },
+    {
+      "tta": true,
+      "tau": 0.3,
+      "label": "TTA + prior tau=0.30",
+      "accuracy": 0.5578204625637005,
+      "macro_f1": 0.4683536627822185
+    },
+    {
+      "tta": true,
+      "tau": 0.35,
+      "label": "TTA + prior tau=0.35",
+      "accuracy": 0.5566444531556253,
+      "macro_f1": 0.46902595336281794
+    },
+    {
+      "tta": true,
+      "tau": 0.4,
+      "label": "TTA + prior tau=0.40",
+      "accuracy": 0.5562524500196001,
+      "macro_f1": 0.4723673358957192
+    },
+    {
+      "tta": true,
+      "tau": 0.45,
+      "label": "TTA + prior tau=0.45",
+      "accuracy": 0.555860446883575,
+      "macro_f1": 0.4737758789576549
+    },
+    {
+      "tta": true,
+      "tau": 0.5,
+      "label": "TTA + prior tau=0.50",
+      "accuracy": 0.5515484123872991,
+      "macro_f1": 0.4691026555132996
+    },
+    {
+      "tta": true,
+      "tau": 0.55,
+      "label": "TTA + prior tau=0.55",
+      "accuracy": 0.5503724029792239,
+      "macro_f1": 0.4699711877779835
+    },
+    {
+      "tta": true,
+      "tau": 0.6,
+      "label": "TTA + prior tau=0.60",
+      "accuracy": 0.5472363778910231,
+      "macro_f1": 0.46773737273691773
+    },
+    {
+      "tta": true,
+      "tau": 0.65,
+      "label": "TTA + prior tau=0.65",
+      "accuracy": 0.5460603684829478,
+      "macro_f1": 0.46864243732059474
+    },
+    {
+      "tta": true,
+      "tau": 0.7,
+      "label": "TTA + prior tau=0.70",
+      "accuracy": 0.5429243433947472,
+      "macro_f1": 0.4659440891737193
+    },
+    {
+      "tta": true,
+      "tau": 0.75,
+      "label": "TTA + prior tau=0.75",
+      "accuracy": 0.5401803214425716,
+      "macro_f1": 0.4644645166617478
+    },
+    {
+      "tta": true,
+      "tau": 0.8,
+      "label": "TTA + prior tau=0.80",
+      "accuracy": 0.5366522932183457,
+      "macro_f1": 0.4646867315613635
+    },
+    {
+      "tta": true,
+      "tau": 0.85,
+      "label": "TTA + prior tau=0.85",
+      "accuracy": 0.5311642493139945,
+      "macro_f1": 0.4599592851641062
+    },
+    {
+      "tta": true,
+      "tau": 0.9,
+      "label": "TTA + prior tau=0.90",
+      "accuracy": 0.5229321834574676,
+      "macro_f1": 0.45341170492406546
+    },
+    {
+      "tta": true,
+      "tau": 0.95,
+      "label": "TTA + prior tau=0.95",
+      "accuracy": 0.5213641709133673,
+      "macro_f1": 0.4527963285327295
+    },
+    {
+      "tta": true,
+      "tau": 1.0,
+      "label": "TTA + prior tau=1.00",
+      "accuracy": 0.5139161113288906,
+      "macro_f1": 0.44760545805664925
+    }
+  ],
+  "reproduced": true,
+  "best_val_option": "TTA + prior tau=0.45"
+}

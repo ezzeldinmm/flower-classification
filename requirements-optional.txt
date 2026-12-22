@@ -1,0 +1,3 @@
+# Notebook 06 can optionally download shared checkpoint links through gdown.
+gdown
+

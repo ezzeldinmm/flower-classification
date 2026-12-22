@@ -1,0 +1,11 @@
+class_id,class_name,support,predicted,tp,fp,fn,precision,recall,f1
+34,alpine sea holly,5,0,0,0,5,0.0,0.0,0.0
+38,siam tulip,5,14,0,14,5,0.0,0.0,0.0
+44,bolero deep blue,5,4,0,4,5,0.0,0.0,0.0
+2,canterbury bells,6,0,0,0,6,0.0,0.0,0.0
+3,sweet pea,6,0,0,0,6,0.0,0.0,0.0
+15,globe-flower,6,2,0,2,6,0.0,0.0,0.0
+33,cosmos,6,1,0,1,6,0.0,0.0,0.0
+66,spring crocus,6,0,0,0,6,0.0,0.0,0.0
+100,trumpet creeper,9,3,0,3,9,0.0,0.0,0.0
+82,hibiscus,39,4,0,4,39,0.0,0.0,0.0

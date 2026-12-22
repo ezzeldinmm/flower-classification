@@ -1,0 +1,21 @@
+test_index,zip_member,true_id,true_name,saved_pred_id,saved_pred_name,saved_confidence,repro_pred_id,repro_pred_name,repro_confidence,prob_max_abs_diff,match
+333,Data/test/7/05c0f851f9531034a8734b.png,7,bird of paradise,49,common dandelion,0.260165,49,common dandelion,0.260164,0.00000020,1
+364,Data/test/8/0fc9e28af3003c75e042b0.png,8,monkshood,8,monkshood,0.318301,8,monkshood,0.318301,0.00000006,1
+493,Data/test/13/016dd3a20b30bc2fb8b95b.png,13,spear thistle,13,spear thistle,0.352439,13,spear thistle,0.352439,0.00000003,1
+672,Data/test/18/121aa128d39666f3d71857.png,18,balloon flower,4,wild geranium,0.378355,4,wild geranium,0.378355,0.00000029,1
+982,Data/test/38/041ed70f232b7e79a0718a.png,38,siam tulip,74,thorn apple,0.150406,74,thorn apple,0.150406,0.00000006,1
+1159,Data/test/46/041e772411a9bee4cb5c22.png,46,marigold,64,californian poppy,0.192467,64,californian poppy,0.192467,0.00000011,1
+1559,Data/test/50/029828138a66b1d23ad9b5.png,50,petunia,74,thorn apple,0.299051,74,thorn apple,0.299051,0.00000004,1
+1617,Data/test/51/066a19801b8a09318bf707.png,51,wild pansy,38,siam tulip,0.132616,38,siam tulip,0.132616,0.00000003,1
+1842,Data/test/56/01b88b92cc82e51cc7033a.png,56,gaura,56,gaura,0.386872,56,gaura,0.386872,0.00000008,1
+1964,Data/test/64/04e678ef215ca8e54da841.png,64,californian poppy,64,californian poppy,0.950398,64,californian poppy,0.950398,0.00000007,1
+1989,Data/test/66/03d84c4e93bcaae7c10ccc.png,66,spring crocus,48,daisy,0.127540,48,daisy,0.127540,0.00000005,1
+2356,Data/test/71/04b70768a47fb2abd2a80e.png,71,azalea,95,camellia,0.233068,95,camellia,0.233068,0.00000005,1
+2579,Data/test/74/06395fc53d665fa620a64c.png,74,thorn apple,74,thorn apple,0.428890,74,thorn apple,0.428890,0.00000006,1
+2739,Data/test/77/10e0470f2a9d3d70a173e7.png,77,lotus,77,lotus,0.225449,77,lotus,0.225449,0.00000005,1
+2780,Data/test/78/005dcd5ac760ba67e84a2c.png,78,toad lily,78,toad lily,0.249267,78,toad lily,0.249267,0.00000009,1
+3003,Data/test/86/14f96dff0a01cad8801a77.png,86,magnolia,86,magnolia,0.774195,86,magnolia,0.774195,0.00000004,1
+3081,Data/test/88/02a2f87f397eb576a2d339.png,88,watercress,88,watercress,0.609925,88,watercress,0.609925,0.00000018,1
+3122,Data/test/90/221ba943289f733d15f9dd.png,90,hippeastrum ,42,sword lily,0.191867,42,sword lily,0.191867,0.00000016,1
+3192,Data/test/93/06939de067904dcdea4109.png,93,foxglove,29,sweet william,0.241448,29,sweet william,0.241447,0.00000015,1
+3349,Data/test/98/3443812b05c200cb479213.png,98,bromelia,98,bromelia,0.918381,98,bromelia,0.918381,0.00000004,1

@@ -1,0 +1,119 @@
+{
+  "generated_at": "2026-12-16 00:19:51",
+  "model_info": {
+    "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "quantization": "4-bit NF4 (bitsandbytes, compute float16)",
+    "dtype": "torch.float16",
+    "gpu": "Tesla T4",
+    "gpu_total_memory_gb": 14.56,
+    "transformers_version": "5.24.1",
+    "torch_version": "2.14.1+cu130",
+    "max_new_tokens": 16,
+    "batch_size": 8,
+    "min_pixels": 784,
+    "max_pixels": 262144,
+    "decoding": "greedy (do_sample=False)"
+  },
+  "parser_rule": "strict: lowercase + collapse whitespace + strip edge punctuation/quotes; valid iff the cleaned text equals exactly one of the 104 class names; invalid outputs count as wrong",
+  "probe": {
+    "prompt_key": "prompt_constrained",
+    "images": 24,
+    "avg_seconds_per_image": 0.39218842337499876,
+    "wall_seconds": 9.589132477000021,
+    "device": "Tesla T4",
+    "peak_allocated_gb": 2.753,
+    "peak_reserved_gb": 2.902,
+    "projected_validation_seconds_per_prompt": 1000.4726680296218,
+    "projected_validation_seconds_both_prompts": 2000.9453360592436,
+    "projected_test_seconds": 1455.8034275679954
+  },
+  "validation": {
+    "prompt_basic": {
+      "prompt_key": "prompt_basic",
+      "accuracy": 0.38024304194433556,
+      "macro_f1": 0.28841803643848163,
+      "invalid_count": 1381,
+      "invalid_rate": 0.5413563308506468,
+      "valid_count": 1170,
+      "num_images": 2551,
+      "avg_seconds_per_image": 0.11290662537044326,
+      "ms_per_image": 112.90662537044325,
+      "total_generation_seconds": 288.02480132000073,
+      "peak_allocated_gb": 2.378,
+      "peak_reserved_gb": 2.932,
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "gpu": "Tesla T4"
+    },
+    "prompt_constrained": {
+      "prompt_key": "prompt_constrained",
+      "accuracy": 0.4852998823990592,
+      "macro_f1": 0.3927540508397431,
+      "invalid_count": 52,
+      "invalid_rate": 0.020384163073304585,
+      "valid_count": 2499,
+      "num_images": 2551,
+      "avg_seconds_per_image": 0.2753414615162692,
+      "ms_per_image": 275.3414615162692,
+      "total_generation_seconds": 702.3960683280027,
+      "peak_allocated_gb": 2.752,
+      "peak_reserved_gb": 2.932,
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "gpu": "Tesla T4"
+    }
+  },
+  "selected_prompt": {
+    "selected_prompt": "prompt_constrained",
+    "prompt_text": "You are classifying a flower image into one of 104 classes. Reply with exactly one label from the following list and nothing else: pink primrose, hard-leaved pocket orchid, canterbury bells, sweet pea, wild geranium, tiger lily, moon orchid, bird of paradise, monkshood, globe thistle, snapdragon, colt's foot, king protea, spear thistle, yellow iris, globe-flower, purple coneflower, peruvian lily, balloon flower, giant white arum lily, fire lily, pincushion flower, fritillary, red ginger, grape hyacinth, corn poppy, prince of wales feathers, stemless gentian, artichoke, sweet william, carnation, garden phlox, love in the mist, cosmos, alpine sea holly, ruby-lipped cattleya, cape flower, great masterwort, siam tulip, lenten rose, barberton daisy, daffodil, sword lily, poinsettia, bolero deep blue, wallflower, marigold, buttercup, daisy, common dandelion, petunia, wild pansy, primula, sunflower, lilac hibiscus, bishop of llandaff, gaura, geranium, orange dahlia, pink-yellow dahlia, cautleya spicata, japanese anemone, black-eyed susan, silverbush, californian poppy, osteospermum, spring crocus, iris, windflower, tree poppy, gazania, azalea, water lily, rose, thorn apple, morning glory, passion flower, lotus, toad lily, anthurium, frangipani, clematis, hibiscus, columbine, desert-rose, tree mallow, magnolia, cyclamen , watercress, canna lily, hippeastrum , bee balm, pink quill, foxglove, bougainvillea, camellia, mallow, mexican petunia, bromelia, blanket flower, trumpet creeper, blackberry lily, common tulip, wild rose",
+    "selection_rule": "highest validation macro-F1; tie-break validation accuracy; exact tie keeps prompt_constrained",
+    "validation_metrics": {
+      "prompt_basic": {
+        "accuracy": 0.38024304194433556,
+        "macro_f1": 0.28841803643848163,
+        "invalid_count": 1381,
+        "invalid_rate": 0.5413563308506468,
+        "valid_count": 1170,
+        "num_images": 2551,
+        "avg_seconds_per_image": 0.11290662537044326,
+        "ms_per_image": 112.90662537044325,
+        "total_generation_seconds": 288.02480132000073,
+        "peak_allocated_gb": 2.378
+      },
+      "prompt_constrained": {
+        "accuracy": 0.4852998823990592,
+        "macro_f1": 0.3927540508397431,
+        "invalid_count": 52,
+        "invalid_rate": 0.020384163073304585,
+        "valid_count": 2499,
+        "num_images": 2551,
+        "avg_seconds_per_image": 0.2753414615162692,
+        "ms_per_image": 275.3414615162692,
+        "total_generation_seconds": 702.3960683280027,
+        "peak_allocated_gb": 2.752
+      }
+    }
+  },
+  "test": {
+    "prompt_key": "prompt_constrained",
+    "accuracy": 0.48626077586206895,
+    "macro_f1": 0.38680460127038424,
+    "invalid_count": 96,
+    "invalid_rate": 0.02586206896551724,
+    "valid_count": 3616,
+    "num_images": 3712,
+    "avg_seconds_per_image": 0.2758894220110449,
+    "ms_per_image": 275.88942201104487,
+    "total_generation_seconds": 1024.1015345049987,
+    "peak_allocated_gb": 2.752,
+    "peak_reserved_gb": 2.932,
+    "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "gpu": "Tesla T4",
+    "transformers_version": "5.24.1",
+    "quantization": "4-bit NF4 (bitsandbytes, compute float16)"
+  },
+  "files": [
+    "selected_prompt.json",
+    "test_metrics.json",
+    "test_predictions.csv",
+    "test_predictions.jsonl"
+  ]
+}
